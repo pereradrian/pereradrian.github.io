@@ -12,23 +12,23 @@ const SYSTEMS = {
   Halvorsen: { p: ["a", 1.89, 1.2, 2.6, 0.01], f: (x, y, z, a) => [-a * x - 4 * y - 4 * z - y * y, -a * y - 4 * z - 4 * x - z * z, -a * z - 4 * x - 4 * y - x * x], c: [-2, -2, -2], k: 1 / 8, dt: 0.0065, x0: [-1.48, -1.51, 2.04] },
 };
 let name = "Lorenz", sys = SYSTEMS[name], par = sys.p[1];
-let N = mobile ? 1200 : 2500, fade = 0.12, speed = 1, blob = true, spin = true;
+let N = mobile ? 1200 : 2500, fade = 0.12, speed = 1, spin = true;
 let X = new Float32Array(N * 3), age = new Float32Array(N);
 const cam = { yaw: 0.6, pitch: 0.35, zoom: 1 };
 let w = 0, h = 0, dpr = 1, time = 0;
 
 function seed() {
   X = new Float32Array(N * 3); age = new Float32Array(N);
-  const [x0, y0, z0] = sys.x0, eps = blob ? 1e-3 : 4 / sys.k * 0.02;
+  const [x0, y0, z0] = sys.x0, eps = (4 / sys.k) * 0.6;
   for (let i = 0; i < N; i++) {
-    X[i * 3] = x0 + (Math.random() - 0.5) * eps * (blob ? 1 : 30);
-    X[i * 3 + 1] = y0 + (Math.random() - 0.5) * eps * (blob ? 1 : 30);
-    X[i * 3 + 2] = z0 + (Math.random() - 0.5) * eps * (blob ? 1 : 30);
+    X[i * 3] = x0 + (Math.random() - 0.5) * eps;
+    X[i * 3 + 1] = y0 + (Math.random() - 0.5) * eps;
+    X[i * 3 + 2] = z0 + (Math.random() - 0.5) * eps;
     age[i] = Math.random();
   }
   clear();
-  // burn-in for the non-blob mode so the cloud already sits on the attractor
-  if (!blob) for (let k = 0; k < 400; k++) stepAll(sys.dt * 3);
+  // burn-in so the cloud already sits on the attractor
+  for (let k = 0; k < 400; k++) stepAll(sys.dt * 3);
 }
 function stepAll(dt) {
   const f = sys.f;
@@ -116,8 +116,6 @@ $("n").addEventListener("input", (e) => { N = +e.target.value; $("nv").textConte
 $("t").addEventListener("input", (e) => { fade = +e.target.value; $("tv").textContent = (0.42 - fade).toFixed(2); });
 $("s").addEventListener("input", (e) => { speed = +e.target.value; $("sv").textContent = speed.toFixed(2) + "×"; });
 $("nv").textContent = N; $("n").value = N; $("tv").textContent = (0.42 - fade).toFixed(2); $("sv").textContent = "1.00×";
-$("mode").classList.add("is-active");
-$("mode").addEventListener("click", () => { blob = !blob; $("mode").setAttribute("aria-pressed", blob); $("mode").classList.toggle("is-active", blob); $("mode").textContent = blob ? "Tiny blob" : "Spread out"; seed(); });
 $("spin").innerHTML = KIT.icon("reset"); $("reseed").innerHTML = KIT.icon("shuffle"); $("params-btn").innerHTML = KIT.icon("spark"); $("shot").innerHTML = KIT.icon("camera");
 $("spin").addEventListener("click", () => { spin = !spin; $("spin").setAttribute("aria-pressed", spin); });
 $("reseed").addEventListener("click", seed);
@@ -129,4 +127,4 @@ addEventListener("resize", resize);
 hueA = KIT.theme === "light" ? [30, 60, 200] : rgb("#7c9cff"); hueB = KIT.theme === "light" ? [200, 60, 90] : rgb("#ffa078");
 syncPar(); resize(); seed();
 requestAnimationFrame(frame);
-const hint = KIT.hint("Drag to orbit · the blob starts 10⁻³ wide — watch chaos tear it apart", 5000);
+const hint = KIT.hint("Drag to orbit · every particle starts a little apart — watch chaos stretch the cloud", 5000);

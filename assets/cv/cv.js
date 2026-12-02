@@ -52,18 +52,26 @@ const R = {
       ${p.image ? `<div class="pub-fig"><img src="${esc(p.image)}" alt="" loading="lazy"></div>` : ""}
     </article>`).join(""),
 
-  projects: (cv) => `<div class="proj-grid">${cv.projects.filter((p) => p.cv !== false).map((p) => `
-    <a class="proj reveal${p.print === false ? " no-print" : ""}" href="${esc(p.url)}"${ext(p.url)} style="--p-accent:${esc(p.accent)}">
-      <div class="proj-top"><b>${esc(p.title)}</b><span class="cat">${esc(p.category)}</span></div>
-      <p>${esc(p.tagline)}. <span class="no-print">${esc(p.description)}</span></p>
-      <span class="url">${esc(pretty(p.url))}</span>
-    </a>`).join("")}</div>
-    <p class="print-only print-more">More interactive projects: pereradrian.github.io/gallery</p>`,
+  projects: (cv) => `<div class="proj-grid">${cv.projects.filter((p) => p.cv !== false).map((p) => {
+    const extra = (p.links || []).filter((l) => l.url !== p.url);
+    return `
+    <div class="proj reveal" style="--p-accent:${esc(p.accent)}">
+      <a class="proj-main" href="${esc(p.url)}"${ext(p.url)}>
+        <div class="proj-top"><b>${esc(p.title)}</b><span class="cat">${esc(p.category)}</span></div>
+        <p>${esc(p.tagline)}. <span class="no-print">${esc(p.description)}</span></p>
+        <span class="url">${esc(pretty(p.url))}</span>
+      </a>
+      ${extra.length ? `<div class="proj-links no-print">${extra.map((l) => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>${extra.filter((l) => /^https?:/.test(l.url)).map((l) => `<span class="url print-only">${esc(l.label)}: ${esc(pretty(l.url))}</span>`).join("")}` : ""}
+    </div>`; }).join("")}</div>
+    <p class="print-only print-more">Interactive experiments: pereradrian.github.io/gallery</p>`,
 
   skills: (cv) => `
     <div class="skill-areas reveal">${cv.skills.areas.map((a) => `<div><h3>${esc(a.name)}</h3><ul>${a.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
     <div class="tags reveal">${cv.skills.tools.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     <p class="soft reveal">Also: ${cv.skills.soft.map(esc).join(" · ")}</p>`,
+
+  certifications: (cv) => `<div class="compact certs">${(cv.certifications || []).map((c) => `
+    <article class="item reveal"><div class="item-top"><h3>${esc(c.title)}</h3>${c.note ? `<span class="when">${esc(c.note)}</span>` : ""}</div></article>`).join("")}</div>`,
 
   courses: (cv) => `<div class="compact">${cv.courses.map((c) => `
     <article class="item reveal">
@@ -151,9 +159,11 @@ async function main() {
   document.querySelectorAll(".cv-section[id]").forEach((s) => spy.observe(s));
 
   document.getElementById("main").removeAttribute("aria-busy");
-  if (location.hash === "#print") {
-    history.replaceState(null, "", location.pathname);
-    img.decode?.().catch(() => {}).finally(() => document.getElementById("pdf-btn").click());
+  if (new URLSearchParams(location.search).has("pdf")) {
+    // building the downloadable PDF: absolute links to the live site, proper title
+    document.title = "Adrián Muñoz Perera — CV";
+    document.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href"); if (!/^(https?:|mailto:|#)/.test(h)) a.setAttribute("href", abs(h)); });
+    document.documentElement.setAttribute("data-pdf", "ready");
   }
 }
 
@@ -165,13 +175,6 @@ paintTheme(window.KIT.theme);
 window.KIT.onTheme(paintTheme);
 themeBtn.addEventListener("click", () => window.KIT.toggleTheme());
 
-document.getElementById("pdf-btn").addEventListener("click", () => {
-  document.querySelectorAll(".reveal").forEach((n) => n.classList.add("in"));
-  const title = document.title;
-  document.title = "Adrian_Munoz_Perera_CV";
-  addEventListener("afterprint", () => { document.title = title; }, { once: true });
-  window.print();
-});
 addEventListener("beforeprint", () => document.querySelectorAll(".reveal").forEach((n) => n.classList.add("in")));
 
 main().catch((err) => {

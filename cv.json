@@ -1,9 +1,9 @@
 {
   "name": "Adrián Muñoz Perera",
-  "headline": "Quantitative Analyst & Full-Stack Software Engineer",
+  "headline": "End-to-End ALM Solutions Lead · Quant Developer · Full-Stack Engineer",
   "subheadline": "PhD candidate in Computer Science · Universidad Autónoma de Madrid",
   "location": "Madrid, Spain",
-  "summary": "Mathematician and computer scientist working where quantitative finance, statistics and software meet. I design and build full-stack financial risk management software and data-intensive ALM solutions at Quant AI Lab, and I research functional data analysis, stochastic models and machine learning as a PhD candidate at UAM. Outside work I build interactive simulations and generative art — a selection lives in the Lab.",
+  "summary": "Financial Risk Management and ALM specialist with experience in full-stack development, ETL processes and large-scale data solutions. PhD candidate in Computer Science at UAM (functional data analysis, stochastic models, machine learning). Outside work I build interactive simulations and generative art — see the Lab.",
   "photo": "assets/images/headshot.jpg",
   "avatar": "assets/images/profile.jpeg",
   "links": [
@@ -25,13 +25,13 @@
   ],
   "experience": [
     {
-      "role": "Full-Stack Software Engineer & Quantitative Analyst",
+      "role": "End-to-End ALM Solutions Lead · Quant Developer · Full-Stack Engineer",
+      "start": "Jul 2023",
+      "end": "Present",
       "org": "Quant AI Lab",
       "orgUrl": "https://www.quant.global/",
       "place": "Madrid",
-      "start": "Jul 2023",
-      "end": "Present",
-      "summary": "Financial risk management and ALM specialist · full-stack design & development · quantitative consulting.",
+      "summary": "Leader in ALM software implementation projects for clients, overseeing the design, execution and ongoing maintenance of ETL processes and providing expert guidance throughout implementations. I contribute to the full development lifecycle of the tool, from requirements gathering and design to production deployment — large-scale financial data under real-time constraints, with Java, SQL, Python and VBS.",
       "bullets": [
         "Lead multiple custom Asset-Liability Management (ALM) solution implementations",
         "Design and develop full-stack financial risk management software",
@@ -43,22 +43,22 @@
     },
     {
       "role": "Associate Consultant",
+      "start": "May 2020",
+      "end": "Oct 2024",
       "org": "Quant AI Lab",
       "orgUrl": "https://www.quant.global/",
       "place": "Madrid",
-      "start": "May 2020",
-      "end": "Jul 2023",
       "summary": "",
       "bullets": []
     },
     {
-      "role": "Quantitative Analyst & Full-Stack Software Developer",
-      "org": "Quantitative Risk Research (QRR)",
+      "role": "Quantitative Analyst and Full-Stack Software Developer",
+      "start": "Sep 2020",
+      "end": "Jul 2023",
+      "org": "Quantitative Risk Research S.L.",
       "orgUrl": "https://www.quant.global/",
       "place": "Madrid",
-      "start": "Sep 2018",
-      "end": "Jul 2023",
-      "summary": "ETL and custom installation processes — design, development and implementation — in QALM, a real-time critical software tool for data-intensive computations applied to asset-liability management.",
+      "summary": "Full-stack development, ETL processes and custom client implementations of QALM, a real-time critical tool for data-intensive asset-liability management computations. Maintenance of deployments and consulting; programming with large-scale data under real-time constraints, primarily in Java, SQL, Python and VBS.",
       "bullets": [
         "Analysis, processing and modelling of financial data for interest-rate and liquidity risk evaluation",
         "Regulatory report generation"
@@ -69,6 +69,16 @@
           "url": "https://www.quant.global/products-solutions/qalm-balance-sheet-risk-management/"
         }
       ]
+    },
+    {
+      "role": "Junior Consultant",
+      "start": "Sep 2018",
+      "end": "Sep 2020",
+      "org": "Quantitative Risk Research S.L.",
+      "orgUrl": "https://www.quant.global/",
+      "place": "Madrid",
+      "summary": "",
+      "bullets": []
     }
   ],
   "education": [
@@ -76,7 +86,7 @@
       "degree": "PhD in Computer Science",
       "note": "Expected 2027",
       "org": "Universidad Autónoma de Madrid",
-      "start": "2024",
+      "start": "Feb 2024",
       "end": "Present",
       "detail": "Functional data analysis and statistics. Stochastic models and machine learning."
     },
@@ -104,16 +114,16 @@
   ],
   "publications": [
     {
-      "title": "A generalization of intransitive dice",
+      "title": "Explicit Constructions of Generalized Intransitive Dice",
       "venue": "Preprint · Madrid",
       "date": "Dec 2024",
-      "url": "doc/adrian_munnoz_perera_generalized_intransitive_dice_2024.pdf",
+      "url": "assets/papers/explicit_constructions_generalized_intransitive_dice.pdf",
       "image": "assets/images/publications/z_n.png",
-      "abstract": "A set of dice is intransitive when “die A beats die B” is not a transitive relation. Such sets are hard to obtain in general and their structure is not intuitive. This paper gives a general expression for a set of intransitive dice of any size and explicitly computes the probability of one die rolling higher than another — a simple construction with surprisingly rich symmetries.",
+      "abstract": "An explicit construction of generalized intransitive dice. A general expression for a set of intransitive dice of any given size is provided, and the probability of one die rolling higher than another within the set is explicitly computed. Using this expression, the non-transitive property of these sets is rigorously demonstrated, alongside an analysis of their inherent symmetries.",
       "links": [
         {
           "label": "PDF",
-          "url": "doc/adrian_munnoz_perera_generalized_intransitive_dice_2024.pdf"
+          "url": "assets/papers/explicit_constructions_generalized_intransitive_dice.pdf"
         },
         {
           "label": "Intransitive dice (Wikipedia)",
@@ -186,6 +196,7 @@
       {
         "name": "Statistics & ML",
         "items": [
+          "Probability and statistics",
           "Functional data analysis",
           "Gaussian processes",
           "Stochastic models",
@@ -206,12 +217,14 @@
     "tools": [
       "Python",
       "Java",
+      "SQL",
       "JavaScript",
       "React",
       "C",
       "Spark",
       "Docker",
       "Git",
+      "Gradle",
       "Maven",
       "Jenkins",
       "LaTeX",
@@ -263,17 +276,17 @@
       "date": "2024"
     },
     {
-      "title": "General Scholarship for academic excellence (Master's)",
+      "title": "Academic-excellence scholarship (Master's)",
       "org": "Ministerio de Educación y Formación Profesional, Government of Spain",
       "date": "2018–2020"
     },
     {
-      "title": "General Scholarship for academic excellence (Undergraduate)",
+      "title": "Academic-excellence scholarship (Undergrad.)",
       "org": "Ministerio de Educación y Ciencia, Government of Spain",
       "date": "2013–2018"
     },
     {
-      "title": "Educational Enrichment Program for Gifted Students (PEAC)",
+      "title": "Enrichment Program for Gifted Students (PEAC)",
       "org": "Community of Madrid",
       "date": "2003–2013"
     }
@@ -291,7 +304,7 @@
   "projects": [
     {
       "slug": "vae",
-      "title": "Latent Space Explorer",
+      "title": "VAE Playground",
       "category": "ML",
       "url": "/vae/",
       "accent": "#ff8a5c",
@@ -303,7 +316,7 @@
         "WebGL"
       ],
       "featured": true,
-      "cv": true
+      "cv": false
     },
     {
       "slug": "lenia",
@@ -318,7 +331,7 @@
         "Canvas"
       ],
       "featured": true,
-      "cv": true
+      "cv": false
     },
     {
       "slug": "reaction-diffusion",
@@ -333,11 +346,11 @@
         "PDE"
       ],
       "featured": true,
-      "cv": true
+      "cv": false
     },
     {
       "slug": "mandelbulb",
-      "title": "Mandelbulb",
+      "title": "Fractal Worlds",
       "category": "Math",
       "url": "/mandelbulb/",
       "accent": "#ffb347",
@@ -357,7 +370,7 @@
       "url": "/attractors/",
       "accent": "#7c9cff",
       "tagline": "Chaos you can orbit",
-      "description": "Thousands of particles flowing on the Lorenz, Rössler, Thomas, Aizawa and Halvorsen attractors. Start them in a tiny blob and watch chaos tear it apart.",
+      "description": "Thousands of particles flowing on the Lorenz, Rössler, Thomas, Aizawa and Halvorsen attractors. Watch a cloud of nearby points get stretched and folded by chaos.",
       "tags": [
         "Chaos",
         "Dynamical systems",
@@ -400,7 +413,7 @@
     },
     {
       "slug": "waves",
-      "title": "Waves on a Ring",
+      "title": "Rings & Strings",
       "category": "Physics",
       "url": "/waves/",
       "accent": "#5eead4",
@@ -505,6 +518,32 @@
       "cv": false
     },
     {
+      "slug": "pictofy",
+      "title": "PictoFy",
+      "category": "Apps",
+      "url": "https://play.google.com/store/apps/details?id=com.pictofy",
+      "accent": "#f59e0b",
+      "tagline": "Pictograms & phrases",
+      "description": "Type words or tap pictograms and build sentences. Free and ad-free, no sign-up needed.",
+      "tags": [
+        "Android",
+        "Pictograms"
+      ],
+      "featured": false,
+      "cv": true,
+      "gallery": false,
+      "links": [
+        {
+          "label": "Homepage",
+          "url": "https://pictofy-web.oddkernel.duckdns.org/"
+        },
+        {
+          "label": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.pictofy"
+        }
+      ]
+    },
+    {
       "slug": "randlibjs",
       "title": "Randlibjs",
       "category": "Tools",
@@ -543,7 +582,7 @@
         "Finance"
       ],
       "featured": false,
-      "cv": true,
+      "cv": false,
       "gallery": false
     },
     {
@@ -575,7 +614,7 @@
         "Education"
       ],
       "featured": false,
-      "cv": true,
+      "cv": false,
       "gallery": false
     },
     {
@@ -591,8 +630,23 @@
         "API"
       ],
       "featured": false,
-      "cv": true,
+      "cv": false,
       "gallery": false
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Claude in Amazon Bedrock"
+    },
+    {
+      "title": "Model Context Protocol: Advanced Topics"
+    },
+    {
+      "title": "AI Fluency Framework & Foundations",
+      "note": "Certificate of Completion"
+    },
+    {
+      "title": "Claude on Google Cloud"
     }
   ]
 }

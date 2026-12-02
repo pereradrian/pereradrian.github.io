@@ -107,7 +107,7 @@ const drawP = prog(`#version 300 es
 
 // ---------------------------------------------------------------- state
 let W = 0, H = 0, tex = [], fbo = [], cur = 0;
-let P = { ...PRESETS[0] }, steps = 12, running = true, erase = false, brushPx = 14, paletteName = "Lagoon";
+let P = { ...PRESETS[0] }, steps = 12, running = true, erase = false, rightErase = false, brushPx = 14, paletteName = "Lagoon";
 const brush = { x: 0, y: 0, on: false };
 const SCALE = matchMedia("(max-width: 760px)").matches ? 2 : 1.6;
 
@@ -151,7 +151,7 @@ function frame() {
   gl.uniform2f(simP.u.uPx, 1 / W, 1 / H);
   gl.uniform1f(simP.u.uF, P.F); gl.uniform1f(simP.u.uK, P.k);
   gl.uniform1i(simP.u.uMap, P.map ? 1 : 0);
-  gl.uniform1f(simP.u.uErase, erase ? 1 : 0);
+  gl.uniform1f(simP.u.uErase, erase || rightErase ? 1 : 0);
   gl.uniform1f(simP.u.uAspect, W / H);
   gl.viewport(0, 0, W, H);
   const n = running ? steps : brush.on ? 1 : 0;
@@ -177,9 +177,10 @@ requestAnimationFrame(frame);
 
 // ---------------------------------------------------------------- input
 const setBrush = (e) => { brush.x = e.clientX / innerWidth; brush.y = 1 - e.clientY / innerHeight; };
-canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); brush.on = true; setBrush(e); hint.hide(); });
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); rightErase = e.button === 2 || e.shiftKey; brush.on = true; setBrush(e); hint.hide(); });
 canvas.addEventListener("pointermove", (e) => { if (brush.on) setBrush(e); });
-["pointerup", "pointercancel"].forEach((t) => canvas.addEventListener(t, () => (brush.on = false)));
+["pointerup", "pointercancel"].forEach((t) => canvas.addEventListener(t, () => { brush.on = false; rightErase = false; }));
 
 // ---------------------------------------------------------------- UI
 const icon = KIT.icon;
@@ -226,4 +227,4 @@ addEventListener("keydown", (e) => {
   else if (e.key === "r") seed();
   else if (e.key === "e") toggleErase();
 });
-const hint = KIT.hint("Drag to paint · try the presets below", 4500);
+const hint = KIT.hint("Drag to paint · right-click (or Shift) to erase · try the presets below", 4500);

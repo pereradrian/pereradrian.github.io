@@ -1,4 +1,4 @@
-// Latent Space Explorer — a 2-D VAE on MNIST, fully client-side with TF.js.
+// VAE Playground — a 2-D VAE on MNIST, fully client-side with TF.js.
 const KIT = window.KIT;
 const $ = (id) => document.getElementById(id);
 await new Promise((res) => (window.tf ? res() : addEventListener("load", res, { once: true })));

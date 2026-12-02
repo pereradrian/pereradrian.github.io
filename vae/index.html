@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Latent Space Explorer — Lab · Adrián Muñoz Perera</title>
+  <title>VAE Playground — Lab · Adrián Muñoz Perera</title>
   <meta name="description" content="A variational autoencoder with a 2-D latent space running in the browser. Explore the MNIST manifold, interpolate between digits, or train the model from scratch while the data streams in.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Latent Space Explorer" data-slug="vae" data-accent="#ff8a5c" data-accent-light="#d0471a"></script>
+  <script src="/assets/kit/kit.js" data-title="VAE Playground" data-slug="vae" data-accent="#ff8a5c" data-accent-light="#d0471a"></script>
   <link rel="stylesheet" href="vae.css">
   <script src="/assets/vendor/tf.min.js" defer></script>
 </head>
@@ -64,7 +64,7 @@
 
   <template id="kit-info">
     <p class="kit-eyebrow">Machine learning · TF.js</p>
-    <h2>Latent Space Explorer</h2>
+    <h2>VAE Playground</h2>
     <p>A <b>variational autoencoder</b> compresses every 28×28 handwritten digit from MNIST into just <b>two numbers</b> and learns to reconstruct the image from them. Because the latent space is 2-D, we can lay it flat on the screen: every tile in the background is the decoder's output at that point.</p>
     <div class="kit-math">encoder  q(z|x) = 𝒩(μ(x), diag σ²(x))
 decoder  p(x|z) = Bernoulli(f(z)),   z ∈ ℝ²

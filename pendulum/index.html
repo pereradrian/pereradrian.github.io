@@ -11,9 +11,18 @@
   <style>
     .dp-params { left: 16px; bottom: 16px; width: 250px; display: grid; gap: 12px; }
     .dp-stat { position: fixed; right: 16px; top: 64px; z-index: 40; text-align: right; line-height: 1.7; }
-    @media (max-width: 1100px) and (min-width: 761px) { .dp-params { bottom: auto; top: 64px; } }
-    @media (max-width: 760px) { .dp-params { display: none; } .dp-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .dp-stat { top: 56px; right: 10px; font-size: 11px; } }
-    @media (min-width: 761px) { #params-btn { display: none; } }
+    .dp-map { right: 16px; top: 122px; width: 272px; display: grid; gap: 10px; }
+    .dp-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .dp-map-wrap { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--bg); cursor: crosshair; touch-action: none; }
+    .dp-map-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .dp-axes { position: absolute; font: 500 10px var(--font-mono); color: var(--k-muted); background: var(--glass); padding: 1px 6px; border-radius: 4px; pointer-events: none; }
+    .dp-legend { display: flex; align-items: center; gap: 8px; font: 400 10.5px var(--font-mono); color: var(--k-muted); }
+    .dp-legend i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ffeb78, #ff9646, #dc4682, #5a3caa, #1e285a); }
+    .dp-legend b { display: inline-block; width: 10px; height: 8px; border-radius: 2px; background: var(--surface-2); border: 1px solid var(--line-strong); }
+    .dp-map-help { margin: 0; font-size: 11.5px; color: var(--k-muted); line-height: 1.5; }
+    @media (max-width: 1100px) and (min-width: 761px) { .dp-params { bottom: auto; top: 64px; } .dp-map { top: 140px; } }
+    @media (max-width: 760px) { .dp-map { display: none; } .dp-map.open { display: grid; left: 8px; right: 8px; top: auto; bottom: 72px; width: auto; max-width: 340px; margin: 0 auto; } .dp-params { display: none; } .dp-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .dp-stat { top: 56px; right: 10px; font-size: 11px; } }
+    @media (min-width: 761px) { #params-btn, #map-btn { display: none; } }
   </style>
 </head>
 <body class="kit kit-stage">
@@ -28,12 +37,24 @@
   </div>
   <div class="kit-stat dp-stat" id="stat"></div>
 
+  <div class="kit-panel dp-map" id="mapbox">
+    <div class="dp-map-head"><span class="kit-eyebrow">Flip-time map</span><span class="kit-stat" id="mapread">hover the map</span></div>
+    <div class="dp-map-wrap" id="mapwrap">
+      <canvas id="map"></canvas><canvas id="mapmark"></canvas>
+      <span class="dp-axes" style="right:6px;bottom:6px">θ₁ →</span><span class="dp-axes" style="left:6px;top:6px">θ₂ ↑</span>
+    </div>
+    <div class="dp-legend"><span>fast</span><i></i><span>slow</span><b></b><span>no flip</span></div>
+    <div class="kit-field"><label>Horizon <output id="hv"></output></label><input class="kit-range" id="hor" type="range" min="5" max="40" step="1" value="15"></div>
+    <p class="dp-map-help">Each pixel is a start (θ₁, θ₂) at rest; its colour is the time until the lower rod first swings over the top. Click or drag to launch the pendulum from that point.</p>
+  </div>
+
   <div class="kit-dock">
     <div class="kit-chips" id="presets"></div>
     <span class="kit-sep"></span>
     <button class="kit-chip" id="twin" aria-pressed="true">Chaos twin</button>
     <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
     <button class="kit-btn is-icon" id="reset" title="Reset (R)"></button>
+    <button class="kit-btn is-icon" id="map-btn" title="Flip-time map"></button>
     <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
     <button class="kit-btn is-icon" id="shot" title="Save image"></button>
   </div>
@@ -51,7 +72,9 @@ d/dt ∂L/∂θ̇ᵢ = ∂L/∂θᵢ − c·θ̇ᵢ     (c = damping)</div>
       <li><b>Chaos twin</b> adds a second pendulum started 10⁻⁶ rad away. The readout shows how far apart they are.</li>
       <li>Raise the <b>damping</b> to watch the motion spiral to rest, or set it to 0 to conserve energy (the readout should stay constant, a check on the integrator).</li>
     </ul>
-    <p>Integrated with 4th-order Runge–Kutta using 8 sub-steps per frame.</p>
+    <h3>The flip-time map</h3>
+    <p>The panel on the right scans <i>every</i> pair of initial angles (θ₁, θ₂), starting at rest, and colours each by how long the lower rod takes to first flip over the top (|θ₂| &gt; π). Near the centre the pendulum never has enough energy to flip (dark) and motion is regular. Further out, smooth regions are interleaved with an intricate, fractal mixture: nearby starts flip at wildly different times — chaos made visible. Changing damping, masses, lengths or gravity redraws the map.</p>
+    <p>Integrated with 4th-order Runge–Kutta using 8 sub-steps per frame. The map is computed in parallel Web Workers with a fixed step of 0.01 s.</p>
   <!-- refs:start -->
 
 <h3>References &amp; further reading</h3>

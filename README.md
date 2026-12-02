@@ -5,9 +5,9 @@ Static files only — GitHub Pages serves this repository as is, no build step.
 
 | Path | What it is |
 | --- | --- |
-| `/` (`index.html`) | CV page, rendered from `cv.json`. **Download CV** prints it with a dedicated A4 stylesheet → PDF. |
+| `/` (`index.html`) | CV page, rendered from `cv.json`. **Download CV** serves `assets/cv/Adrian_Munoz_Perera_CV.pdf`, built from the same page by `tools/build_cv_pdf.py`. |
 | `/gallery/` | The Lab: floating portals in Three.js. Drag / scroll / arrows to browse, click to fly in. |
-| `/vae/` | Latent Space Explorer — 2-D VAE on MNIST in TF.js (pretrained or trained live in the browser). |
+| `/vae/` | VAE Playground — 2-D VAE on MNIST in TF.js (pretrained or trained live in the browser). |
 | `/reaction-diffusion/`, `/mandelbulb/`, `/collatz/`, `/primes/`, `/roots/`, `/knights-tour/` | New showcases built on the shared kit. |
 | `/celular_automata/`, `/penrose_tiling/`, `/mlp_interpolator/`, `/binance_arbitrage_detector/`, `/subastas_boe/`, `/js_worlds/` | Pre-built legacy demos with the kit injected. |
 
@@ -20,6 +20,17 @@ Project fields: `slug` (thumbnail at `assets/thumbs/<slug>.jpg`), `url`, `catego
 `featured` (shown in the CV's Lab teaser), `gallery: false` (CV only), `print: false` (hidden in the PDF to keep it at two pages).
 
 **Photo:** drop a square headshot at `assets/images/headshot.jpg`. Until then the drawing (`profile.jpeg`) is used and hidden from the PDF.
+
+## Rebuilding the CV PDF
+
+After editing `cv.json` (or `assets/cv/cv.css`) run:
+
+```
+python tools/build_cv_pdf.py
+```
+
+It prints the page with headless Chrome/Edge and the browser header/footer disabled (no URL, date or page numbers in the margins) and writes
+`assets/cv/Adrian_Munoz_Perera_CV.pdf`. Commit the result. The print stylesheet also works with Ctrl+P, but browsers add their own header/footer there.
 
 ## Shared design kit
 

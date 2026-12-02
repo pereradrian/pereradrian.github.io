@@ -267,7 +267,6 @@ function openList(open) {
   $("list-btn").classList.toggle("is-active", open);
 }
 $("list-btn").addEventListener("click", () => openList($("list").hidden));
-$("list-pdf").addEventListener("click", (e) => { e.preventDefault(); location.href = "/#print"; });
 
 $("prev").innerHTML = KIT.icon("back");
 $("next").innerHTML = KIT.icon("arrow");
