@@ -12,10 +12,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
     <script type="module" crossorigin src="/penrose_tiling/assets/index-DiHNZJYY.js"></script>
     <link rel="stylesheet" crossorigin href="/penrose_tiling/assets/index-B2CcTdsC.css">
+      <!-- kit:start -->
+    <link rel="icon" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/kit/kit.css">
+    <script src="/assets/kit/kit.js" data-title="Penrose Field" data-slug="penrose" data-accent="#7fd1c7" data-accent-light="#1f7a70" data-repo="https://github.com/pereradrian/project-generative/tree/master/penrose-tiling" data-dark-class="true"></script>
+    <!-- kit:end -->
   </head>
 
   <body>
     <div id="root"></div>
+      <!-- kit:start -->
+    <template id="kit-info">
+<p class="kit-eyebrow">Math · Aperiodic tilings</p>
+<h2>Penrose Field</h2>
+<p>Penrose's kite-and-dart tiling (P2) covers the plane with just two shapes yet never repeats periodically. Its structure is governed by the golden ratio φ = (1 + √5)/2: the ratio of kites to darts tends to φ, and every finite patch appears again infinitely often.</p>
+<p>The field is built by <b>deflation</b>: starting from a “sun” or “star”, every Robinson triangle is repeatedly split into smaller triangles scaled by 1/φ, and pairs of triangles form the kites and darts.</p>
+<div class="kit-math">kites : darts  →  φ ≈ 1.618
+each step scales tiles by 1/φ ≈ 0.618</div>
+<p>Click to start the field; change the kite and dart colours or regenerate it from the controls.</p>
+    </template>
+    <!-- kit:end -->
   </body>
 
 </html>

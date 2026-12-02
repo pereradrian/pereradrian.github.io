@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Latent Space Explorer — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="A variational autoencoder with a 2-D latent space running in the browser. Explore the MNIST manifold, interpolate between digits, or train the model from scratch while the data streams in.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Latent Space Explorer" data-slug="vae" data-accent="#ff8a5c" data-accent-light="#d0471a" data-repo="https://github.com/pereradrian/pereradrian.github.io/tree/master/vae"></script>
+  <link rel="stylesheet" href="vae.css">
+  <script src="/assets/vendor/tf.min.js" defer></script>
+</head>
+<body class="kit kit-stage">
+  <canvas id="tiles" class="kit-canvas" aria-hidden="true"></canvas>
+  <canvas id="overlay" class="kit-canvas" aria-label="Latent space. Left-click sets point A, right-click sets point B."></canvas>
+
+  <aside class="kit-panel vae-panel" id="panel">
+    <div class="vae-out">
+      <div class="vae-out-head"><span class="kit-eyebrow">Decoder output</span><span class="kit-stat" id="zread"></span></div>
+      <div class="vae-out-frame"><canvas id="out" width="28" height="28"></canvas><span class="vae-out-badge" id="badge">hover</span></div>
+    </div>
+
+    <div class="vae-interp">
+      <div class="vae-row">
+        <button class="kit-btn is-icon" id="play" title="Play / pause interpolation" disabled></button>
+        <input class="kit-range" id="t" type="range" min="0" max="1" step="0.001" value="0" disabled aria-label="Interpolation t">
+        <span class="kit-stat" id="tv">t = 0.00</span>
+      </div>
+      <div class="vae-strip" id="strip" aria-label="Decoded path from A to B"></div>
+      <p class="vae-help" id="help"></p>
+    </div>
+
+    <div class="vae-model">
+      <div class="vae-row vae-row-between">
+        <span class="kit-eyebrow">Model</span>
+        <span class="vae-status" id="status"><i></i><span>Loading…</span></span>
+      </div>
+      <div class="vae-row">
+        <button class="kit-btn is-outline" id="train-btn" disabled>Train from scratch</button>
+        <button class="kit-btn" id="pre-btn" disabled>Pretrained</button>
+      </div>
+      <div class="vae-train" id="train" hidden>
+        <div class="vae-stats">
+          <div><span class="kit-label">Streamed</span><b id="s-data">0</b></div>
+          <div><span class="kit-label">Epoch</span><b id="s-epoch">0</b></div>
+          <div><span class="kit-label">Steps</span><b id="s-step">0</b></div>
+          <div><span class="kit-label">−ELBO</span><b id="s-loss">—</b></div>
+        </div>
+        <canvas id="spark" class="vae-spark" height="44"></canvas>
+      </div>
+      <div class="vae-row vae-row-between">
+        <button class="kit-chip" id="dots-btn" aria-pressed="false">Show data points</button>
+        <button class="kit-chip vae-collapse" id="collapse" aria-label="Collapse panel">Hide</button>
+      </div>
+      <div class="vae-legend" id="legend" hidden></div>
+    </div>
+  </aside>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Machine learning · TF.js</p>
+    <h2>Latent Space Explorer</h2>
+    <p>A <b>variational autoencoder</b> compresses every 28×28 handwritten digit from MNIST into just <b>two numbers</b> and learns to reconstruct the image from them. Because the latent space is 2-D, we can lay it flat on the screen: every tile in the background is the decoder's output at that point.</p>
+    <div class="kit-math">encoder  q(z|x) = 𝒩(μ(x), diag σ²(x))
+decoder  p(x|z) = Bernoulli(f(z)),   z ∈ ℝ²
+loss  −ELBO = BCE(x, f(z)) + KL(q(z|x) ‖ 𝒩(0, I))</div>
+    <h3>How to play</h3>
+    <ul>
+      <li><b>Desktop:</b> left-click sets <b>A</b>, right-click sets <b>B</b>. A dot travels the segment and the panel shows the decoded interpolation.</li>
+      <li><b>Phone:</b> tap once for A, tap again for B.</li>
+      <li>Drag the <i>t</i> slider to scrub. <b>Show data points</b> overlays where real digits land, coloured by class.</li>
+      <li><b>Train from scratch</b> resets the network and trains it live on your device as MNIST streams in — watch the manifold organise itself.</li>
+    </ul>
+    <h3>Architecture</h3>
+    <p>MLP encoder 784→512→256→(μ, log σ²) and decoder 2→256→512→784, ReLU activations and a sigmoid output. The pretrained weights were trained for 40 epochs on the 60 000 MNIST training digits with PyTorch and quantised to 8 bits (≈700 KB). Live training uses Adam on the first 30 000 digits, streamed in three chunks.</p>
+  </template>
+
+  <script type="module" src="vae.js"></script>
+</body>
+</html>

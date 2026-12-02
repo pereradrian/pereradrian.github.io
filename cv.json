@@ -1,0 +1,255 @@
+{
+  "name": "Adrián Muñoz Perera",
+  "headline": "Quantitative Analyst & Full-Stack Software Engineer",
+  "subheadline": "PhD candidate in Computer Science · Universidad Autónoma de Madrid",
+  "location": "Madrid, Spain",
+  "summary": "Mathematician and computer scientist working where quantitative finance, statistics and software meet. I design and build full-stack financial risk management software and data-intensive ALM solutions at Quant AI Lab, and I research functional data analysis, stochastic models and machine learning as a PhD candidate at UAM. Outside work I build interactive simulations and generative art — a selection lives in the Lab.",
+  "photo": "assets/images/headshot.jpg",
+  "avatar": "assets/images/profile.jpeg",
+  "links": [
+    { "type": "linkedin", "label": "linkedin.com/in/amunozperera", "url": "https://www.linkedin.com/in/amunozperera" },
+    { "type": "github", "label": "github.com/pereradrian", "url": "https://github.com/pereradrian" },
+    { "type": "globe", "label": "pereradrian.github.io", "url": "https://pereradrian.github.io" }
+  ],
+
+  "experience": [
+    {
+      "role": "Full-Stack Software Engineer & Quantitative Analyst",
+      "org": "Quant AI Lab",
+      "orgUrl": "https://www.quant.global/",
+      "place": "Madrid",
+      "start": "Jul 2023",
+      "end": "Present",
+      "summary": "Financial risk management and ALM specialist · full-stack design & development · quantitative consulting.",
+      "bullets": [
+        "Lead multiple custom Asset-Liability Management (ALM) solution implementations",
+        "Design and develop full-stack financial risk management software",
+        "Provide consulting and quantitative analysis on interest-rate, credit and liquidity risk projects",
+        "Produce regulatory financial risk reports",
+        "Implement and maintain custom ETL tools and processes for ALM",
+        "Design and deploy high-performance solutions for intensive calculations on large-scale data"
+      ]
+    },
+    {
+      "role": "Associate Consultant",
+      "org": "Quant AI Lab",
+      "orgUrl": "https://www.quant.global/",
+      "place": "Madrid",
+      "start": "May 2020",
+      "end": "Jul 2023",
+      "summary": "",
+      "bullets": []
+    },
+    {
+      "role": "Quantitative Analyst & Full-Stack Software Developer",
+      "org": "Quantitative Risk Research (QRR)",
+      "orgUrl": "https://www.quant.global/",
+      "place": "Madrid",
+      "start": "Sep 2018",
+      "end": "Jul 2023",
+      "summary": "ETL and custom installation processes — design, development and implementation — in QALM, a real-time critical software tool for data-intensive computations applied to asset-liability management.",
+      "bullets": [
+        "Analysis, processing and modelling of financial data for interest-rate and liquidity risk evaluation",
+        "Regulatory report generation"
+      ],
+      "links": [{ "label": "QALM", "url": "https://www.quant.global/products-solutions/qalm-balance-sheet-risk-management/" }]
+    }
+  ],
+
+  "education": [
+    {
+      "degree": "PhD in Computer Science",
+      "note": "Expected 2027",
+      "org": "Universidad Autónoma de Madrid",
+      "start": "2024",
+      "end": "Present",
+      "detail": "Functional data analysis and statistics. Stochastic models and machine learning."
+    },
+    {
+      "degree": "MSc in Mathematics and Applications (MMA)",
+      "org": "Universidad Autónoma de Madrid",
+      "start": "2018",
+      "end": "2020",
+      "detail": "Stochastic processes, functional data analysis, differential equations and numerical analysis."
+    },
+    {
+      "degree": "MSc in ICT Research and Innovation (i2-ICT)",
+      "org": "Universidad Autónoma de Madrid",
+      "start": "2018",
+      "end": "2020",
+      "detail": "Numerical and data-intensive computing, information retrieval, machine learning, chaos theory, signal processing, applied Bayesian methods and artificial neural networks."
+    },
+    {
+      "degree": "Double Degree in Mathematics and Computer Science",
+      "org": "Universidad Autónoma de Madrid",
+      "start": "2013",
+      "end": "2018",
+      "detail": ""
+    }
+  ],
+
+  "publications": [
+    {
+      "title": "A generalization of intransitive dice",
+      "venue": "Preprint · Madrid",
+      "date": "Dec 2024",
+      "url": "doc/adrian_munnoz_perera_generalized_intransitive_dice_2024.pdf",
+      "image": "assets/images/publications/z_n.png",
+      "abstract": "A set of dice is intransitive when “die A beats die B” is not a transitive relation. Such sets are hard to obtain in general and their structure is not intuitive. This paper gives a general expression for a set of intransitive dice of any size and explicitly computes the probability of one die rolling higher than another — a simple construction with surprisingly rich symmetries.",
+      "links": [{ "label": "PDF", "url": "doc/adrian_munnoz_perera_generalized_intransitive_dice_2024.pdf" }, { "label": "Intransitive dice (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Intransitive_dice" }]
+    },
+    {
+      "title": "Análisis espectral de procesos Gaussianos",
+      "venue": "MSc thesis (i2-ICT) · Escuela Politécnica Superior, UAM",
+      "date": "Jul 2020",
+      "mentor": { "name": "Alberto Suárez González", "url": "https://portalcientifico.uam.es/es/ipublic/researcher/260587" },
+      "url": "https://repositorio.uam.es/handle/10486/692569",
+      "image": "assets/images/publications/matern_kernel_0_1_4.png",
+      "abstract": "Computational analysis of the spectral (frequency-domain) representation of Gaussian processes on bounded domains: Brownian motion, Brownian bridge, Ornstein–Uhlenbeck, RBF, Matérn and exponential kernels.",
+      "links": [{ "label": "Repository", "url": "https://repositorio.uam.es/handle/10486/692569" }]
+    },
+    {
+      "title": "Functional Data Classification and Regularization",
+      "venue": "MSc thesis (MMA) · Departamento de Matemáticas, UAM",
+      "date": "Sep 2019",
+      "mentor": { "name": "José Ramón Berrendero Díaz", "url": "http://matematicas.uam.es/~joser.berrendero/" },
+      "url": "",
+      "image": "assets/images/publications/smooth_trajectory.png",
+      "abstract": "Regularization of functional data and its embedding in optimal classification rules within the continuous-time Gaussian process framework.",
+      "links": []
+    },
+    {
+      "title": "Directional Data Analysis for Shape Classification",
+      "venue": "ICANN 2018 · Springer LNCS 11139",
+      "date": "Sep 2018",
+      "mentor": { "name": "Alberto Suárez González", "url": "https://portalcientifico.uam.es/es/ipublic/researcher/260587" },
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-01418-6_59",
+      "image": "assets/images/publications/otolith_shape_distribution.png",
+      "abstract": "Encoding the shape of objects as directional data, with an application to a real-world classification problem. Published in the proceedings of the 27th International Conference on Artificial Neural Networks (ICANN 2018, Rhodes, Greece), Lecture Notes in Computer Science vol. 11139.",
+      "links": [{ "label": "Springer", "url": "https://link.springer.com/chapter/10.1007/978-3-030-01418-6_59" }]
+    }
+  ],
+
+  "skills": {
+    "areas": [
+      { "name": "Quantitative finance", "items": ["Asset-liability management", "Interest-rate risk", "Liquidity risk", "Credit risk", "Regulatory reporting"] },
+      { "name": "Statistics & ML", "items": ["Functional data analysis", "Gaussian processes", "Stochastic models", "Neural networks", "Bayesian methods"] },
+      { "name": "Engineering", "items": ["Full-stack development", "ETL pipelines", "High-performance computing", "Interactive visualization"] }
+    ],
+    "tools": ["Python", "Java", "JavaScript", "React", "C", "Spark", "Docker", "Git", "Maven", "Jenkins", "LaTeX", "VBS"],
+    "soft": ["Leadership", "Teamwork", "Communication", "Time management", "Critical thinking", "Problem solving"]
+  },
+
+  "courses": [
+    { "title": "Information and Communication Technologies Security", "org": "Centro Criptológico Nacional (CCN-CNI), Spain", "date": "2025", "hours": 40, "detail": "Cryptology, logical security, networks and protocols, perimeter and wireless security, incident management, system accreditation and inspection tools." },
+    { "title": "Practical Aspects of the Finite Element Method", "org": "Facultad de Ciencias, UAM", "date": "Nov 2019", "hours": 4, "detail": "Taught by Prof. Bosco García-Archilla (University of Seville), within the Numerical Methods module of the MMA." },
+    { "title": "Topics in PDEs Related to Nonlinear Diffusion", "org": "Facultad de Ciencias, UAM", "date": "Apr 2019", "hours": 8, "detail": "Advanced course by Prof. Juan Luis Vázquez, organised by Prof. Matteo Bonforte." },
+    { "title": "English Language Immersion Course", "org": "Universidad Internacional Menéndez Pelayo (UIMP), Cartagena", "date": "2017", "hours": 40, "detail": "Intensive residential programme focused on oral fluency in professional and academic contexts." }
+  ],
+
+  "achievements": [
+    { "title": "First Dan Black Belt", "org": "Madrid Karate Federation (FMK)", "date": "2024" },
+    { "title": "General Scholarship for academic excellence (Master's)", "org": "Ministerio de Educación y Formación Profesional, Government of Spain", "date": "2018–2020" },
+    { "title": "General Scholarship for academic excellence (Undergraduate)", "org": "Ministerio de Educación y Ciencia, Government of Spain", "date": "2013–2018" },
+    { "title": "Educational Enrichment Program for Gifted Students (PEAC)", "org": "Community of Madrid", "date": "2003–2013" }
+  ],
+
+  "languages": [
+    { "name": "Spanish", "level": "Native" },
+    { "name": "English", "level": "Professional · Cambridge B2" }
+  ],
+
+  "projects": [
+    {
+      "slug": "vae", "title": "Latent Space Explorer", "category": "ML", "url": "/vae/", "accent": "#ff8a5c",
+      "tagline": "A variational autoencoder you can walk through",
+      "description": "A VAE with a 2-D latent space, trained on MNIST and running entirely in your browser with TF.js. Explore the learned manifold, interpolate between digits, or retrain it from scratch while the data streams in.",
+      "tags": ["TF.js", "VAE", "WebGL"], "featured": true, "cv": true
+    },
+    {
+      "slug": "lenia", "title": "Lenia", "category": "Simulation", "url": "/celular_automata/", "accent": "#b38cff",
+      "tagline": "Continuous cellular automata",
+      "description": "Lenia generalises Conway's Game of Life to continuous space, time and states, producing lifelike self-organising creatures.",
+      "tags": ["Cellular automata", "Canvas"], "featured": true, "cv": true
+    },
+    {
+      "slug": "reaction-diffusion", "title": "Reaction–Diffusion", "category": "Simulation", "url": "/reaction-diffusion/", "accent": "#4fe0b6",
+      "tagline": "Gray–Scott patterns on the GPU",
+      "description": "Two virtual chemicals reacting and diffusing produce coral, spots, worms and mitosis. Paint on the dish and tune the feed/kill rates.",
+      "tags": ["WebGL2", "PDE"], "featured": true, "cv": true
+    },
+    {
+      "slug": "mandelbulb", "title": "Mandelbulb", "category": "Math", "url": "/mandelbulb/", "accent": "#ffb347",
+      "tagline": "Ray-marched 3-D fractals",
+      "description": "Real-time ray-marched 3-D fractals — Mandelbulb, Mandelbox, Menger sponge and Sierpinski tetrahedron — with an orbit camera and adaptive resolution. A WebGL port of my Mandelbruh experiments.",
+      "tags": ["GLSL", "Fractals"], "featured": true, "cv": true
+    },
+    {
+      "slug": "penrose", "title": "Penrose Field", "category": "Math", "url": "/penrose_tiling/", "accent": "#7fd1c7",
+      "tagline": "Aperiodic tiling simulation",
+      "description": "An interactive field of Penrose rhombs — order without periodicity.",
+      "tags": ["Tilings", "Canvas"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "mlp", "title": "MLP Interpolator", "category": "ML", "url": "/mlp_interpolator/", "accent": "#ff5ca8",
+      "tagline": "Watch a neural network learn",
+      "description": "Click to place training points and watch a multi-layer perceptron fit them, neuron by neuron.",
+      "tags": ["Neural networks", "React"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "collatz", "title": "Collatz Coral", "category": "Math", "url": "/collatz/", "accent": "#ff6b6b",
+      "tagline": "3n + 1 grown as a tree",
+      "description": "Thousands of Collatz trajectories drawn backwards from 1, bending one way on even steps and the other on odd ones, grow into an organic coral.",
+      "tags": ["Number theory", "Canvas"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "primes", "title": "Prime Spirals", "category": "Math", "url": "/primes/", "accent": "#5cc8ff",
+      "tagline": "Ulam, Sacks and polar prime patterns",
+      "description": "The primes plotted on Ulam and Sacks spirals and in polar coordinates, where hidden arithmetic progressions appear as galaxies of arms.",
+      "tags": ["Number theory", "Canvas"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "roots", "title": "Roots", "category": "Simulation", "url": "/roots/", "accent": "#d4a373",
+      "tagline": "Stochastic root growth",
+      "description": "A branching root system grows through soil with gravitropism, noise and lateral branching — originally built for the background of a live performance.",
+      "tags": ["L-systems", "Canvas"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "knights-tour", "title": "Knight's Tour", "category": "Math", "url": "/knights-tour/", "accent": "#c3e88d",
+      "tagline": "Warnsdorff's heuristic, animated",
+      "description": "A knight visits every square of the board exactly once. Pick a board size and a starting square and watch Warnsdorff's rule find a tour.",
+      "tags": ["Graphs", "Canvas"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "randlibjs", "title": "Randlibjs", "category": "Tools", "url": "https://randlibjs.github.io/randlibjs/", "accent": "#ffd166",
+      "tagline": "Random numbers, done right, in JavaScript",
+      "description": "Seedable random numbers and statistics for JavaScript: exact samplers for 75+ distributions, densities, quantiles and fitting, statistical tests, copulas and quasi-Monte Carlo — zero dependencies.",
+      "tags": ["npm", "Statistics"], "featured": false, "cv": true,
+      "links": [{ "label": "npm", "url": "https://www.npmjs.com/package/randlibjs" }, { "label": "GitHub", "url": "https://github.com/randlibjs/randlibjs" }]
+    },
+    {
+      "slug": "binance", "title": "Arbitrage Detector", "category": "Tools", "url": "/binance_arbitrage_detector/", "accent": "#f0b90b",
+      "tagline": "Bellman–Ford on live exchange rates",
+      "description": "Builds a currency graph from live Binance rates with weights −log(rate) and finds negative cycles — theoretical arbitrage loops.",
+      "tags": ["Graphs", "Finance"], "featured": false, "cv": true
+    },
+    {
+      "slug": "subastas", "title": "Poxas do BOE", "category": "Tools", "url": "/subastas_boe/", "accent": "#a78bfa",
+      "tagline": "Spanish public auctions explorer",
+      "description": "A searchable, filterable table of public auctions published in the Spanish BOE — vehicles, real estate and other goods.",
+      "tags": ["Data", "React"], "featured": false, "cv": true, "print": false
+    },
+    {
+      "slug": "topop", "title": "Topop", "category": "Tools", "url": "/topop/", "accent": "#60a5fa",
+      "tagline": "Civil-service exam trainer",
+      "description": "A free platform for preparing Spanish civil-service exams (oposiciones): custom tests across syllabi, progress statistics and several practice modes.",
+      "tags": ["Web app", "Education"], "featured": false, "cv": true
+    },
+    {
+      "slug": "emtpy", "title": "EMTpy", "category": "Tools", "url": "https://github.com/pereradrian/bicimad", "accent": "#34d399",
+      "tagline": "Python client for Madrid's EMT API",
+      "description": "Python access point to the EMT REST API (buses and BiciMAD): live waiting times, stop locations, bike and station availability.",
+      "tags": ["Python", "API"], "featured": false, "cv": true, "gallery": false
+    }
+  ]
+}

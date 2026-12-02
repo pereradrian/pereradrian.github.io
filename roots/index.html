@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Roots — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="A stochastic 3-D root system growing through soil, with gravitropism, wandering and lateral branching.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Roots" data-slug="roots" data-accent="#d4a373" data-accent-light="#8a5a2b" data-repo="https://github.com/pereradrian/project-generative/tree/master/roots"></script>
+  <script type="importmap">{ "imports": { "three": "/assets/vendor/three.module.min.js" } }</script>
+  <style>
+    .rt-params { left: 16px; bottom: 16px; width: 240px; display: grid; gap: 12px; }
+    .rt-stat { position: fixed; right: 16px; bottom: 20px; z-index: 40; }
+    @media (max-width: 1100px) and (min-width: 761px) { .rt-params { bottom: auto; top: 64px; } }
+    @media (max-width: 760px) { .rt-params { display: none; } .rt-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .rt-stat { display: none; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-panel rt-params" id="params">
+    <div class="kit-field"><label>Seeds <output id="nv"></output></label><input class="kit-range" id="n" type="range" min="1" max="7" step="1" value="1"></div>
+    <div class="kit-field"><label>Branching <output id="bv"></output></label><input class="kit-range" id="b" type="range" min="0.01" max="0.3" step="0.005" value="0.12"></div>
+    <div class="kit-field"><label>Wander <output id="wv"></output></label><input class="kit-range" id="w" type="range" min="0.02" max="0.4" step="0.01" value="0.14"></div>
+    <div class="kit-field"><label>Gravitropism <output id="gv"></output></label><input class="kit-range" id="g" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+    <div class="kit-field"><label>Growth speed <output id="sv"></output></label><input class="kit-range" id="s" type="range" min="1" max="8" step="1" value="3"></div>
+  </div>
+  <div class="kit-stat rt-stat" id="stat"></div>
+  <div class="kit-dock">
+    <button class="kit-btn is-primary" id="replant">Replant</button>
+    <button class="kit-btn is-icon" id="play" title="Pause growth"></button>
+    <button class="kit-btn is-icon" id="spin" title="Rotate" aria-pressed="true"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Simulation · Three.js</p>
+    <h2>Roots</h2>
+    <p>A stochastic model of a root system, originally written in Python to generate background animations for a live performance and ported here to run in real time.</p>
+    <ul>
+      <li>Every tip grows by a fixed step in its current direction, and the direction wanders by a small random angle each step.</li>
+      <li><b>Gravitropism</b> biases growth downwards; tips can never break the surface.</li>
+      <li>Once the main root is long enough, new laterals sprout from older parts of existing roots — deeper roots are more likely to branch (probability ∝ depth²).</li>
+    </ul>
+    <div class="kit-math">dx = v·cos α·cos β
+dy = v·max(−1, sin α·cos β − g)
+dz = v·cos α·sin β</div>
+    <p>Drag to orbit, scroll to zoom. Original code: <a href="https://github.com/pereradrian/project-generative/tree/master/roots" target="_blank" rel="noopener">project-generative / roots</a>.</p>
+  </template>
+  <script type="module" src="roots.js"></script>
+</body>
+</html>

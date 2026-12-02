@@ -1,0 +1,58 @@
+#tiles { opacity: .62; transition: opacity .4s var(--ease); }
+#overlay { cursor: crosshair; }
+
+.vae-panel {
+  right: 16px; top: 64px;
+  width: 292px;
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  display: grid; gap: 14px;
+  padding: 14px;
+}
+.vae-out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.vae-out-frame { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid var(--line-strong); }
+.vae-out-frame canvas { width: 100%; height: 100%; display: block; image-rendering: auto; }
+.vae-out-badge { position: absolute; left: 8px; top: 8px; font: 500 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--k-muted); background: var(--glass); padding: 3px 7px; border-radius: 5px; }
+
+.vae-row { display: flex; align-items: center; gap: 8px; }
+.vae-row-between { justify-content: space-between; }
+.vae-row .kit-range { flex: 1; }
+.vae-strip { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 10px; }
+.vae-strip canvas { width: 100%; aspect-ratio: 1; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.vae-strip canvas.on { border-color: var(--k-accent); }
+.vae-help { margin: 8px 0 0; font-size: 12.5px; color: var(--k-muted); }
+.vae-help b { color: var(--text); font-weight: 500; }
+
+.vae-model { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.vae-status { display: inline-flex; align-items: center; gap: 6px; font: 400 12px var(--font-mono); color: var(--k-muted); }
+.vae-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.vae-status.ok i { background: #3ddc84; }
+.vae-status.busy i { background: var(--k-accent); animation: vae-pulse 1s infinite; }
+@keyframes vae-pulse { 50% { opacity: .3; } }
+.vae-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.vae-stats div { display: grid; gap: 4px; }
+.vae-stats .kit-label { font-size: 9.5px; }
+.vae-stats b { font: 500 13px var(--font-mono); }
+.vae-spark { width: 100%; height: 44px; display: block; margin-top: 8px; }
+.vae-legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.vae-legend span { display: flex; align-items: center; gap: 5px; font: 500 11.5px var(--font-mono); }
+.vae-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.vae-collapse { display: none; }
+.vae-legend[hidden], .vae-train[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .vae-panel {
+    top: auto; right: 8px; left: 8px; bottom: 8px; width: auto;
+    grid-template-columns: 112px 1fr;
+    gap: 10px; padding: 10px;
+    max-height: 60vh;
+  }
+  .vae-out-head { display: none; }
+  .vae-interp { min-width: 0; }
+  .vae-strip { margin-top: 8px; }
+  .vae-model { grid-column: 1 / -1; padding-top: 8px; gap: 8px; }
+  .vae-collapse { display: inline-flex; align-items: center; }
+  .vae-panel.collapsed .vae-model > :not(:nth-child(4)) { display: none; }
+  .vae-panel.collapsed .vae-model { border-top: 0; padding-top: 0; }
+  .vae-help { font-size: 11.5px; }
+}

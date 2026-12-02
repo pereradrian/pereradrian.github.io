@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Knight's Tour — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="Watch Warnsdorff's heuristic find a knight's tour on boards from 5×5 to 16×16. Click any square to start from there.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Knight's Tour" data-slug="knights-tour" data-accent="#c3e88d" data-accent-light="#4d7c0f" data-repo="https://github.com/pereradrian/project-generative/tree/master/horse"></script>
+  <style>
+    .kt-stat { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 40; white-space: nowrap; }
+    @media (max-width: 760px) { .kt-stat { top: 58px; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-stat kt-stat" id="stat"></div>
+  <div class="kit-dock">
+    <select class="kit-select" id="size" aria-label="Board size"></select>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
+    <button class="kit-btn is-icon" id="step" title="Step (→)"></button>
+    <button class="kit-btn is-icon" id="reset" title="Random start (R)"></button>
+    <span class="kit-sep"></span>
+    <input class="kit-range" id="speed" type="range" min="1" max="60" value="10" style="width:110px" aria-label="Speed">
+    <button class="kit-chip" id="nums" aria-pressed="true">123</button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Graphs · Canvas</p>
+    <h2>Knight's Tour</h2>
+    <p>Can a chess knight visit every square of the board exactly once? This is a <b>Hamiltonian path</b> problem on the knight's-move graph — hard in general, but for chess boards a 1823 rule of thumb by H. C. von Warnsdorff almost always works:</p>
+    <div class="kit-math">Always jump to the square from which
+the knight will have the FEWEST onward moves.</div>
+    <p>Ties are broken by looking one move further ahead, and by random choice after that. If the heuristic ever dead-ends, the search backtracks.</p>
+    <p>A tour is <b>closed</b> (re-entrant) when the last square is a knight's move from the first — then the path is a cycle and you could start anywhere on it.</p>
+    <h3>Play</h3>
+    <ul><li>Click / tap any square to start the tour there.</li><li>Change the board size, speed, or step through one move at a time.</li></ul>
+    <p>Related notebooks: <a href="https://github.com/pereradrian/project-generative/tree/master/horse" target="_blank" rel="noopener">project-generative / horse</a>.</p>
+  </template>
+  <script type="module" src="knight.js"></script>
+</body>
+</html>

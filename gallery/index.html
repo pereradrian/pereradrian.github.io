@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Lab — Adrián Muñoz Perera</title>
+  <meta name="description" content="A 3-D gallery of interactive experiments: a VAE latent space explorer, Lenia, reaction–diffusion, a ray-marched Mandelbulb, prime spirals and more.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Gallery"></script>
+  <link rel="stylesheet" href="gallery.css">
+  <script type="importmap">{ "imports": { "three": "/assets/vendor/three.module.min.js" } }</script>
+</head>
+<body class="kit kit-stage">
+  <canvas id="scene" class="kit-canvas" aria-label="3-D gallery of projects"></canvas>
+
+  <header class="g-intro" id="intro">
+    <p class="kit-eyebrow">The Lab · <span id="count"></span> experiments</p>
+    <h1>Math, simulation &amp; machine learning, <br>running live in your browser.</h1>
+  </header>
+
+  <section class="g-caption" id="caption" aria-live="polite">
+    <div class="g-cap-meta"><span class="g-cap-cat kit-eyebrow" id="cap-cat"></span><span class="g-cap-idx kit-mono" id="cap-idx"></span></div>
+    <h2 id="cap-title"></h2>
+    <p class="g-cap-tag" id="cap-tag"></p>
+    <p class="g-cap-desc" id="cap-desc"></p>
+    <div class="g-cap-actions">
+      <a class="kit-btn is-primary" id="cap-enter" href="#">Enter <span class="kbd">↵</span></a>
+      <div class="g-cap-tags" id="cap-tags"></div>
+    </div>
+  </section>
+
+  <nav class="g-nav" aria-label="Browse">
+    <button class="kit-btn is-icon" id="prev" title="Previous (←)" aria-label="Previous"></button>
+    <div class="kit-chips" id="filters" role="group" aria-label="Filter by category"></div>
+    <button class="kit-btn is-icon" id="next" title="Next (→)" aria-label="Next"></button>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="list-btn" title="List view" aria-label="List view" aria-pressed="false"></button>
+  </nav>
+
+  <div class="g-list" id="list" hidden>
+    <div class="g-list-inner">
+      <p class="kit-eyebrow">All experiments</p>
+      <div class="g-list-grid" id="list-grid"></div>
+      <p class="g-list-cv">Looking for the CV? <a href="/">Go to the CV</a> · <a href="/" id="list-pdf">download it as PDF</a></p>
+    </div>
+  </div>
+
+  <a class="g-cv kit-btn is-outline" href="/" title="Back to CV"></a>
+
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

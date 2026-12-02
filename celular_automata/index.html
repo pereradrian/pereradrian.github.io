@@ -9,10 +9,27 @@
     <title>Lenia - Continuous Celular Automata</title>
     <script type="module" crossorigin src="/celular_automata/assets/index-uGH1RSgf.js"></script>
     <link rel="stylesheet" crossorigin href="/celular_automata/assets/index-CZ5KPaUk.css">
+      <!-- kit:start -->
+    <link rel="icon" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/kit/kit.css">
+    <script src="/assets/kit/kit.js" data-title="Lenia" data-slug="lenia" data-accent="#b38cff" data-accent-light="#6b3fd1" data-repo="https://github.com/pereradrian/project-generative/tree/master/celular_automata" data-dark-class="true"></script>
+    <!-- kit:end -->
   </head>
 
   <body>
     <div id="root"></div>
+      <!-- kit:start -->
+    <template id="kit-info">
+<p class="kit-eyebrow">Simulation · Cellular automata</p>
+<h2>Lenia</h2>
+<p><a href="https://en.wikipedia.org/wiki/Lenia" target="_blank" rel="noopener">Lenia</a> (Bert Chan, 2019) is a continuous generalisation of Conway's Game of Life: space, time and cell states are all real-valued. Each cell looks at a smooth ring-shaped neighbourhood, and a bell-shaped growth function decides whether it gains or loses mass.</p>
+<div class="kit-math">Aᵗ⁺ᐞᵗ = clip( Aᵗ + Δt · G(K ∗ Aᵗ), 0, 1 )
+G(u) = 2·exp(−(u − μ)² / 2σ²) − 1</div>
+<p>With the right kernel K and growth parameters (μ, σ), stable “creatures” emerge that glide, rotate and divide — lifelike behaviour from a single local rule.</p>
+<h3>Controls</h3>
+<ul><li>Play / pause, reset and step with the dock at the bottom.</li></ul>
+    </template>
+    <!-- kit:end -->
   </body>
 
 </html>

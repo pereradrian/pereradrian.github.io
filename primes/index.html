@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Prime Spirals — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="The primes on Ulam and Sacks spirals and in polar coordinates, where hidden structure appears as spiral arms and rays.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Prime Spirals" data-slug="primes" data-accent="#5cc8ff" data-accent-light="#0b6fb0" data-repo="https://github.com/pereradrian/project-generative/tree/master/primes"></script>
+  <style>
+    .pr-stat { position: fixed; left: 16px; bottom: 20px; z-index: 40; }
+    @media (max-width: 760px) { .pr-stat { left: 12px; bottom: 76px; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-stat pr-stat" id="stat"></div>
+  <div class="kit-dock">
+    <div class="kit-chips" id="modes"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="auto" title="Auto-zoom" aria-pressed="true"></button>
+    <button class="kit-btn is-icon" id="hl" title="Highlight twin primes" aria-pressed="false"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Number theory · Canvas</p>
+    <h2>Prime Spirals</h2>
+    <p>Primes look random one by one, yet arranging the integers geometrically reveals structure.</p>
+    <ul>
+      <li><b>Ulam spiral</b> — write 1, 2, 3, … on a square spiral and mark the primes. Diagonal lines appear: quadratic polynomials like 4n² − 2n + 41 that are unusually rich in primes.</li>
+      <li><b>Sacks spiral</b> — put n at radius √n and angle 2π√n. Perfect squares line up on one ray and prime-rich curves sweep around it.</li>
+      <li><b>Polar</b> — plot each prime p at (r, θ) = (p, p radians). Zooming out shows spiral arms, then straight rays: rational approximations of 2π (44/7, 710/113) combined with Dirichlet's theorem on primes in arithmetic progressions.</li>
+    </ul>
+    <div class="kit-math">Polar:  (r, θ) = (p, p)
+Sacks:  (r, θ) = (√n, 2π√n)</div>
+    <p>Scroll or pinch to zoom, drag to pan. <b>Twin primes</b> (p, p+2 both prime) are highlighted on demand.</p>
+    <p>From my notebook <a href="https://github.com/pereradrian/project-generative/tree/master/primes" target="_blank" rel="noopener">project-generative / Cool prime patterns</a>.</p>
+  </template>
+
+  <script type="module" src="primes.js"></script>
+</body>
+</html>
