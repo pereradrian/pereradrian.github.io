@@ -7,7 +7,7 @@
   <meta name="description" content="The primes on Ulam and Sacks spirals and in polar coordinates, where hidden structure appears as spiral arms and rays.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Prime Spirals" data-slug="primes" data-accent="#5cc8ff" data-accent-light="#0b6fb0" data-repo="https://github.com/pereradrian/project-generative/tree/master/primes"></script>
+  <script src="/assets/kit/kit.js" data-title="Prime Spirals" data-slug="primes" data-accent="#5cc8ff" data-accent-light="#0b6fb0"></script>
   <style>
     .pr-stat { position: fixed; left: 16px; bottom: 20px; z-index: 40; }
     @media (max-width: 760px) { .pr-stat { left: 12px; bottom: 76px; } }
@@ -36,7 +36,17 @@
     <div class="kit-math">Polar:  (r, θ) = (p, p)
 Sacks:  (r, θ) = (√n, 2π√n)</div>
     <p>Scroll or pinch to zoom, drag to pan. <b>Twin primes</b> (p, p+2 both prime) are highlighted on demand.</p>
-    <p>From my notebook <a href="https://github.com/pereradrian/project-generative/tree/master/primes" target="_blank" rel="noopener">project-generative / Cool prime patterns</a>.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Ulam's doodle.</b> Stanisław Ulam discovered the diagonal lines in 1963 while bored in a meeting. They come from quadratics such as n² + n + 41 that produce many primes.</li>
+  <li><b>Residue classes.</b> Primes avoid multiples of small numbers, so they cluster on arms of constant residue; Dirichlet proved every coprime residue class contains infinitely many primes.</li>
+  <li><b>π shows up.</b> In polar mode the arms are rays because 355/113 ≈ π is an extremely good rational approximation: p and p + 710 sit almost at the same angle.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Ulam_spiral" target="_blank" rel="noopener">Ulam spiral</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions" target="_blank" rel="noopener">Dirichlet's theorem on arithmetic progressions</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" target="_blank" rel="noopener">Prime number theorem</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.2307/2312120" target="_blank" rel="noopener">Stein, Ulam & Wells (1964), A visual display of some properties of the distribution of primes</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+<!-- refs:end -->
   </template>
 
   <script type="module" src="primes.js"></script>

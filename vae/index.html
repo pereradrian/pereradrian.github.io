@@ -7,13 +7,17 @@
   <meta name="description" content="A variational autoencoder with a 2-D latent space running in the browser. Explore the MNIST manifold, interpolate between digits, or train the model from scratch while the data streams in.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Latent Space Explorer" data-slug="vae" data-accent="#ff8a5c" data-accent-light="#d0471a" data-repo="https://github.com/pereradrian/pereradrian.github.io/tree/master/vae"></script>
+  <script src="/assets/kit/kit.js" data-title="Latent Space Explorer" data-slug="vae" data-accent="#ff8a5c" data-accent-light="#d0471a"></script>
   <link rel="stylesheet" href="vae.css">
   <script src="/assets/vendor/tf.min.js" defer></script>
 </head>
-<body class="kit kit-stage">
-  <canvas id="tiles" class="kit-canvas" aria-hidden="true"></canvas>
-  <canvas id="overlay" class="kit-canvas" aria-label="Latent space. Left-click sets point A, right-click sets point B."></canvas>
+<body class="kit">
+  <main class="vae-app">
+  <section class="vae-stage" id="stage">
+    <canvas id="tiles" aria-hidden="true"></canvas>
+    <canvas id="overlay" aria-label="Latent space. Left-click sets point A, right-click sets point B."></canvas>
+    <span class="vae-axis vae-axis-x kit-mono">z₁ →</span><span class="vae-axis vae-axis-y kit-mono">z₂ ↑</span>
+  </section>
 
   <aside class="kit-panel vae-panel" id="panel">
     <div class="vae-out">
@@ -56,6 +60,7 @@
       <div class="vae-legend" id="legend" hidden></div>
     </div>
   </aside>
+  </main>
 
   <template id="kit-info">
     <p class="kit-eyebrow">Machine learning · TF.js</p>
@@ -73,6 +78,23 @@ loss  −ELBO = BCE(x, f(z)) + KL(q(z|x) ‖ 𝒩(0, I))</div>
     </ul>
     <h3>Architecture</h3>
     <p>MLP encoder 784→512→256→(μ, log σ²) and decoder 2→256→512→784, ReLU activations and a sigmoid output. The pretrained weights were trained for 40 epochs on the 60 000 MNIST training digits with PyTorch and quantised to 8 bits (≈700 KB). Live training uses Adam on the first 30 000 digits, streamed in three chunks.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Neighbours look alike.</b> Training pushes similar digits close together, so the map is smooth: walking across it morphs one digit into another instead of jumping.</li>
+  <li><b>The prior shapes the map.</b> The KL term pulls every encoding towards a standard normal, which is why the data fills a round blob around the origin rather than scattering.</li>
+  <li><b>Blurry in-between digits.</b> Between clusters the decoder has to average, so 4↔9 or 3↔5 look smudged. Two numbers are not enough room for all of MNIST — try a bigger latent space to see crisper results.</li>
+  <li><b>Why “variational”?</b> The encoder outputs a <i>distribution</i> (μ, σ), not a point; we sample z with the reparameterisation trick z = μ + σ·ε so gradients can flow.</li>
+</ul>
+<h3>Try this</h3>
+<ul>
+  <li>Switch on <i>Show data points</i> and see where each class lives.</li>
+  <li>Hit <i>Train from scratch</i> and watch the map go from a blur to digits within the first epoch.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Variational_autoencoder" target="_blank" rel="noopener">Variational autoencoder</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Autoencoder" target="_blank" rel="noopener">Autoencoder</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence" target="_blank" rel="noopener">Kullback–Leibler divergence</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/MNIST_database" target="_blank" rel="noopener">MNIST database</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://arxiv.org/abs/1312.6114" target="_blank" rel="noopener">Kingma & Welling (2013), Auto-Encoding Variational Bayes</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://arxiv.org/abs/1606.05908" target="_blank" rel="noopener">Doersch (2016), Tutorial on Variational Autoencoders</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://yann.lecun.com/exdb/mnist/" target="_blank" rel="noopener">LeCun et al., the MNIST database</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
   </template>
 
   <script type="module" src="vae.js"></script>

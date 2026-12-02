@@ -6,7 +6,7 @@ const tf = window.tf;
 await tf.ready();
 
 const LAT = 2, H1 = 512, H2 = 256, PIX = 784;
-const L = 3.2;                       // half-height of the visible latent window
+const L = 3.4;                       // half-height of the visible latent window
 const touch = matchMedia("(pointer: coarse)").matches;
 const DIGIT_COLORS = ["#ff6b6b", "#ffa94d", "#ffd43b", "#a9e34b", "#51cf66", "#3bc9db", "#4dabf7", "#9775fa", "#e599f7", "#f783ac"];
 
@@ -63,7 +63,8 @@ const toPx = (z) => [W / 2 + z[0] * S, H / 2 - z[1] * S];
 
 function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
+  const r = $("stage").getBoundingClientRect();
+  W = Math.max(100, r.width); H = Math.max(100, r.height);
   S = H / (2 * L);
   for (const c of [tilesC, over]) { c.width = W * DPR; c.height = H * DPR; }
   octx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -96,7 +97,7 @@ function renderTiles() {
   if (mode === "loading") return;
   if (tileBusy) { tilePending = true; return; }
   tileBusy = true;
-  const tile = touch ? 40 : W > 1600 ? 52 : 46;
+  const tile = Math.round(W / (W < 420 ? 9 : 14));
   const cols = Math.ceil(W / tile) + 1, rows = Math.ceil(H / tile) + 1;
   const ox = (W - cols * tile) / 2, oy = (H - rows * tile) / 2;
   const zs = new Float32Array(cols * rows * 2);
@@ -424,10 +425,9 @@ $("collapse").addEventListener("click", () => {
   $("collapse").textContent = p.classList.contains("collapsed") ? "More" : "Hide";
 });
 KIT.onTheme(() => { readColors(); refreshAll(); drawSpark(); });
-addEventListener("resize", resize);
+new ResizeObserver(() => resize()).observe($("stage"));
 
 updateHelp();
-if (matchMedia("(max-width: 760px)").matches) { $("panel").classList.add("collapsed"); $("collapse").textContent = "More"; }
 const hintH = KIT.hint(touch ? "Tap twice: A then B — watch the digit morph" : "Left-click sets A · right-click sets B", 0);
 setTimeout(() => hintH.hide(), 6000);
 resize();

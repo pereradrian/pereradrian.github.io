@@ -7,7 +7,7 @@
   <meta name="description" content="Gray–Scott reaction–diffusion running on the GPU. Paint, pick presets and explore the F/k parameter map.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Reaction–Diffusion" data-slug="reaction-diffusion" data-accent="#4fe0b6" data-accent-light="#0d8f6d" data-repo="https://github.com/pereradrian/project-generative/tree/master/reaction-diffusion"></script>
+  <script src="/assets/kit/kit.js" data-title="Reaction–Diffusion" data-slug="reaction-diffusion" data-accent="#4fe0b6" data-accent-light="#0d8f6d"></script>
   <style>
     .rd-params { left: 16px; bottom: 16px; width: 240px; display: grid; gap: 12px; }
     @media (max-width: 1100px) and (min-width: 761px) { .rd-params { bottom: auto; top: 64px; } }
@@ -51,7 +51,19 @@
     </ul>
     <h3>Implementation</h3>
     <p>The PDE is integrated with forward Euler and a 9-point Laplacian in a fragment shader, ping-ponging between two half-float textures on a torus. Shading uses the gradient of B as a normal map.</p>
-    <p>Original notebook: <a href="https://github.com/pereradrian/project-generative" target="_blank" rel="noopener">project-generative / reaction-diffusion</a>.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Turing's idea.</b> Two substances diffusing at <i>different</i> speeds can destabilise a uniform state and create stable patterns — a candidate mechanism for animal coats and fingerprints.</li>
+  <li><b>Tiny changes, new worlds.</b> Moving F or k by 0.005 flips spots into stripes into mitosis. The <i>Parameter map</i> preset shows the whole zoo at once.</li>
+  <li><b>Locally simple.</b> Each pixel only looks at its eight neighbours.</li>
+</ul>
+<h3>Try this</h3>
+<ul><li>Paint a thin line on <i>Spots</i> and watch it break into dots; erase part of a <i>Maze</i> and watch it heal.</li></ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system" target="_blank" rel="noopener">Reaction–diffusion system</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Turing_pattern" target="_blank" rel="noopener">Turing pattern</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1098/rstb.1952.0012" target="_blank" rel="noopener">Turing (1952), The chemical basis of morphogenesis</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://doi.org/10.1126/science.261.5118.189" target="_blank" rel="noopener">Pearson (1993), Complex patterns in a simple system</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://karlsims.com/rd.html" target="_blank" rel="noopener">Karl Sims, Reaction-Diffusion Tutorial</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
   </template>
 
   <script type="module" src="rd.js"></script>

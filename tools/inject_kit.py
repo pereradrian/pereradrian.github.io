@@ -6,15 +6,18 @@ It is idempotent: everything between <!-- kit:start --> and <!-- kit:end --> is 
 Per-demo style overrides live in <demo>/kit-overrides.css; the info drawer text lives in DEMOS below.
 """
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lessons import render as lessons  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-GEN = "https://github.com/pereradrian/project-generative"
 
 DEMOS = {
     "celular_automata": dict(
         title="Lenia", slug="lenia", accent="#b38cff", accent_light="#6b3fd1", dark_class=True,
-        repo=f"{GEN}/tree/master/celular_automata",
+
         info="""
 <p class="kit-eyebrow">Simulation · Cellular automata</p>
 <h2>Lenia</h2>
@@ -28,7 +31,7 @@ G(u) = 2·exp(−(u − μ)² / 2σ²) − 1</div>
     ),
     "penrose_tiling": dict(
         title="Penrose Field", slug="penrose", accent="#7fd1c7", accent_light="#1f7a70", dark_class=True,
-        repo=f"{GEN}/tree/master/penrose-tiling",
+
         info="""
 <p class="kit-eyebrow">Math · Aperiodic tilings</p>
 <h2>Penrose Field</h2>
@@ -41,7 +44,7 @@ each step scales tiles by 1/φ ≈ 0.618</div>
     ),
     "mlp_interpolator": dict(
         title="MLP Interpolator", slug="mlp", accent="#ff5ca8", accent_light="#c2185b", dark_class=False,
-        repo="https://github.com/pereradrian",
+
         info="""
 <p class="kit-eyebrow">Machine learning · React</p>
 <h2>MLP Interpolator</h2>
@@ -53,7 +56,7 @@ L = ½ Σ (ŷᵢ − yᵢ)²,   W ← W − η ∂L/∂W</div>
     ),
     "binance_arbitrage_detector": dict(
         title="Arbitrage Detector", slug="binance", accent="#f0b90b", accent_light="#a16207", dark_class=True,
-        repo="https://github.com/pereradrian",
+
         info="""
 <p class="kit-eyebrow">Tools · Finance · Graphs</p>
 <h2>Arbitrage Detector</h2>
@@ -64,7 +67,7 @@ L = ½ Σ (ŷᵢ − yᵢ)²,   W ← W − η ∂L/∂W</div>
     ),
     "subastas_boe": dict(
         title="Poxas do BOE", slug="subastas", accent="#a78bfa", accent_light="#6d28d9", dark_class=False,
-        repo="https://github.com/pereradrian",
+
         info="""
 <p class="kit-eyebrow">Tools · Open data</p>
 <h2>Poxas do BOE</h2>
@@ -74,7 +77,7 @@ L = ½ Σ (ŷᵢ − yᵢ)²,   W ← W − η ∂L/∂W</div>
     ),
     "js_worlds": dict(
         title="JS Worlds (archive)", slug="", accent="#7cc4ff", accent_light="#1d6fd6", dark_class=False,
-        repo=f"{GEN}/tree/master/js%20worlds",
+
         info="""
 <p class="kit-eyebrow">Archive · Three.js</p>
 <h2>JS Worlds</h2>
@@ -87,7 +90,7 @@ START, END = "<!-- kit:start -->", "<!-- kit:end -->"
 
 
 def head_block(slug_dir, c):
-    attrs = [f'data-title="{c["title"]}"', f'data-accent="{c["accent"]}"', f'data-accent-light="{c["accent_light"]}"', f'data-repo="{c["repo"]}"']
+    attrs = [f'data-title="{c["title"]}"', f'data-accent="{c["accent"]}"', f'data-accent-light="{c["accent_light"]}"']
     if c["slug"]:
         attrs.insert(1, f'data-slug="{c["slug"]}"')
     if c["dark_class"]:
@@ -97,8 +100,8 @@ def head_block(slug_dir, c):
             f'{css}\n    <script src="/assets/kit/kit.js" {" ".join(attrs)}></script>\n    {END}')
 
 
-def body_block(c):
-    return f'{START}\n    <template id="kit-info">{c["info"]}    </template>\n    {END}'
+def body_block(c, d):
+    return f'{START}\n    <template id="kit-info">{c["info"]}{lessons(d)}    </template>\n    {END}'
 
 
 def strip(html):
@@ -110,6 +113,19 @@ for d, c in DEMOS.items():
     html = strip(p.read_text(encoding="utf8"))
     html = re.sub(r'\s*<link rel="icon"[^>]*>', "", html)
     html = html.replace("</head>", f"    {head_block(d, c)}\n  </head>", 1)
-    html = html.replace("</body>", f"    {body_block(c)}\n  </body>", 1)
+    html = html.replace("</body>", f"    {body_block(c, d)}\n  </body>", 1)
     p.write_text(html, encoding="utf8")
     print("injected", d)
+
+
+# Kit-native pages: keep the lessons block between markers inside <template id="kit-info">
+RS, RE = "<!-- refs:start -->", "<!-- refs:end -->"
+NATIVE = ["vae", "reaction-diffusion", "mandelbulb", "collatz", "primes", "roots", "knights-tour"]
+for d in NATIVE:
+    p = ROOT / d / "index.html"
+    html = re.sub(rf"\s*{re.escape(RS)}.*?{re.escape(RE)}", "", p.read_text(encoding="utf8"), flags=re.S)
+    i = html.index('<template id="kit-info">')
+    j = html.index("</template>", i)
+    html = html[:j] + RS + chr(10) + lessons(d) + RE + chr(10) + "  " + html[j:]
+    p.write_text(html, encoding="utf8")
+    print("lessons", d)

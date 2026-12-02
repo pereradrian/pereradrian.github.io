@@ -7,7 +7,7 @@
   <meta name="description" content="Watch Warnsdorff's heuristic find a knight's tour on boards from 5×5 to 16×16. Click any square to start from there.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Knight's Tour" data-slug="knights-tour" data-accent="#c3e88d" data-accent-light="#4d7c0f" data-repo="https://github.com/pereradrian/project-generative/tree/master/horse"></script>
+  <script src="/assets/kit/kit.js" data-title="Knight's Tour" data-slug="knights-tour" data-accent="#c3e88d" data-accent-light="#4d7c0f"></script>
   <style>
     .kt-stat { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 40; white-space: nowrap; }
     @media (max-width: 760px) { .kt-stat { top: 58px; } }
@@ -37,7 +37,17 @@ the knight will have the FEWEST onward moves.</div>
     <p>A tour is <b>closed</b> (re-entrant) when the last square is a knight's move from the first — then the path is a cycle and you could start anywhere on it.</p>
     <h3>Play</h3>
     <ul><li>Click / tap any square to start the tour there.</li><li>Change the board size, speed, or step through one move at a time.</li></ul>
-    <p>Related notebooks: <a href="https://github.com/pereradrian/project-generative/tree/master/horse" target="_blank" rel="noopener">project-generative / horse</a>.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>A greedy rule that works.</b> Visiting the most constrained square first (Warnsdorff, 1823) finds a tour almost instantly, while brute force would explore astronomically many paths.</li>
+  <li><b>Closed vs open.</b> If the last square is one knight-move from the first, the tour is a cycle. Closed tours exist on every even board from 6×6 up; none exist on boards with an odd number of squares.</li>
+  <li><b>Hard in general.</b> Finding a Hamiltonian path in an arbitrary graph is NP-complete, but this special graph is friendly.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Knight%27s_tour" target="_blank" rel="noopener">Knight's tour</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Hamiltonian_path" target="_blank" rel="noopener">Hamiltonian path</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://scholarlycommons.pacific.edu/euler-works/309/" target="_blank" rel="noopener">Euler (1759), Solution d'une question curieuse qui ne paroît soumise à aucune analyse</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+<!-- refs:end -->
   </template>
   <script type="module" src="knight.js"></script>
 </body>

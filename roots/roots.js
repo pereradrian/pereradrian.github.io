@@ -1,4 +1,4 @@
-// Stochastic 3-D root growth (port of project-generative/roots).
+// Stochastic 3-D root growth.
 import * as THREE from "three";
 const KIT = window.KIT;
 const $ = (id) => document.getElementById(id);

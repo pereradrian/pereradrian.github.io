@@ -7,7 +7,7 @@
   <meta name="description" content="A stochastic 3-D root system growing through soil, with gravitropism, wandering and lateral branching.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Roots" data-slug="roots" data-accent="#d4a373" data-accent-light="#8a5a2b" data-repo="https://github.com/pereradrian/project-generative/tree/master/roots"></script>
+  <script src="/assets/kit/kit.js" data-title="Roots" data-slug="roots" data-accent="#d4a373" data-accent-light="#8a5a2b"></script>
   <script type="importmap">{ "imports": { "three": "/assets/vendor/three.module.min.js" } }</script>
   <style>
     .rt-params { left: 16px; bottom: 16px; width: 240px; display: grid; gap: 12px; }
@@ -47,7 +47,17 @@
     <div class="kit-math">dx = v·cos α·cos β
 dy = v·max(−1, sin α·cos β − g)
 dz = v·cos α·sin β</div>
-    <p>Drag to orbit, scroll to zoom. Original code: <a href="https://github.com/pereradrian/project-generative/tree/master/roots" target="_blank" rel="noopener">project-generative / roots</a>.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Randomness + a bias.</b> Each tip does a random walk, but a pull towards gravity (gravitropism) makes the whole system grow downwards, like a real root.</li>
+  <li><b>Branching.</b> Laterals sprout from older parts of the root, preferentially deeper ones — which spreads the system out the way roots search for water.</li>
+  <li><b>Parameters as biology.</b> Increase <i>Wander</i> for stressed, tortuous roots; reduce <i>Gravitropism</i> for shallow, spreading systems.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Gravitropism" target="_blank" rel="noopener">Gravitropism</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Root" target="_blank" rel="noopener">Root</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/L-system" target="_blank" rel="noopener">L-system</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://algorithmicbotany.org/papers/#abop" target="_blank" rel="noopener">Prusinkiewicz & Lindenmayer, The Algorithmic Beauty of Plants</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
   </template>
   <script type="module" src="roots.js"></script>
 </body>

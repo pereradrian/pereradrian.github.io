@@ -12,7 +12,7 @@
       <!-- kit:start -->
     <link rel="icon" href="/assets/images/favicon.png">
     <link rel="stylesheet" href="/assets/kit/kit.css">
-    <script src="/assets/kit/kit.js" data-title="Lenia" data-slug="lenia" data-accent="#b38cff" data-accent-light="#6b3fd1" data-repo="https://github.com/pereradrian/project-generative/tree/master/celular_automata" data-dark-class="true"></script>
+    <script src="/assets/kit/kit.js" data-title="Lenia" data-slug="lenia" data-accent="#b38cff" data-accent-light="#6b3fd1" data-dark-class="true"></script>
     <!-- kit:end -->
   </head>
 
@@ -28,6 +28,15 @@ G(u) = 2·exp(−(u − μ)² / 2σ²) − 1</div>
 <p>With the right kernel K and growth parameters (μ, σ), stable “creatures” emerge that glide, rotate and divide — lifelike behaviour from a single local rule.</p>
 <h3>Controls</h3>
 <ul><li>Play / pause, reset and step with the dock at the bottom.</li></ul>
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Same rule everywhere.</b> Every cell uses the same local rule — structure comes from the kernel and the growth function, not from any global plan.</li>
+  <li><b>Stability is a balance.</b> A “creature” survives where the neighbourhood sum lands near μ; too crowded or too sparse and mass decays.</li>
+  <li><b>Life-like behaviour.</b> Gliders, rotators and self-dividing blobs emerge without being programmed — a hint of how complexity can arise from simple physics.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Lenia" target="_blank" rel="noopener">Lenia</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener">Conway's Game of Life</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://arxiv.org/abs/1812.05433" target="_blank" rel="noopener">Chan (2019), Lenia — Biology of Artificial Life</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://chakazul.github.io/lenia.html" target="_blank" rel="noopener">Bert Chan's Lenia project page</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
     </template>
     <!-- kit:end -->
   </body>

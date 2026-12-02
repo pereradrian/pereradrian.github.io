@@ -7,7 +7,7 @@
   <meta name="description" content="Real-time ray-marched 3-D fractals in the browser: Mandelbulb, Mandelbox, Menger sponge and Sierpinski tetrahedron.">
   <link rel="icon" href="/assets/images/favicon.png">
   <link rel="stylesheet" href="/assets/kit/kit.css">
-  <script src="/assets/kit/kit.js" data-title="Mandelbulb" data-slug="mandelbulb" data-accent="#ffb347" data-accent-light="#b9650a" data-repo="https://github.com/pereradrian/project-generative/tree/master/mandelbruh"></script>
+  <script src="/assets/kit/kit.js" data-title="Mandelbulb" data-slug="mandelbulb" data-accent="#ffb347" data-accent-light="#b9650a"></script>
   <style>
     .mb-params { left: 16px; bottom: 16px; width: 230px; display: grid; gap: 12px; }
     .mb-stat { position: fixed; right: 16px; bottom: 20px; z-index: 40; }
@@ -49,7 +49,17 @@ DE ≈ ½ · log(r) · r / |dz|</div>
     </ul>
     <h3>Controls</h3>
     <ul><li>Drag to orbit · scroll or pinch to zoom.</li><li>Rendering drops to a lower resolution while you move and sharpens when you stop.</li></ul>
-    <p>Port of my Python/OpenGL experiments in <a href="https://github.com/pereradrian/project-generative/tree/master/mandelbruh" target="_blank" rel="noopener">Mandelbruh</a>, itself based on HackerPoet's PySpace.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Not a mesh.</b> There are no triangles: each pixel casts a ray and steps forward by the distance estimate, which is guaranteed not to overshoot the surface (<i>sphere tracing</i>).</li>
+  <li><b>Self-similarity.</b> Zoom in and the same bulbs appear at every scale — drag the power slider to see how the exponent n reshapes the whole object. n = 8 gives the classic Mandelbulb.</li>
+  <li><b>2-D ancestor.</b> The Mandelbrot set iterates z ← z² + c on the complex plane; the “bulb” replaces complex squaring by a power in spherical coordinates, since 3-D numbers cannot be multiplied like complex numbers.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Mandelbulb" target="_blank" rel="noopener">Mandelbulb</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Mandelbox" target="_blank" rel="noopener">Mandelbox</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Menger_sponge" target="_blank" rel="noopener">Menger sponge</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Mandelbrot_set" target="_blank" rel="noopener">Mandelbrot set</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Ray_marching" target="_blank" rel="noopener">Ray marching</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1007/s003710050084" target="_blank" rel="noopener">Hart (1996), Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://iquilezles.org/articles/distancefractals/" target="_blank" rel="noopener">Inigo Quilez, distance estimation for fractals</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
   </template>
 
   <script type="module" src="mb.js"></script>
