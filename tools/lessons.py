@@ -153,6 +153,33 @@ LESSONS = {
             L("Prusinkiewicz & Lindenmayer, The Algorithmic Beauty of Plants", "https://algorithmicbotany.org/papers/#abop"),
         ],
     ),
+    "pendulum": dict(
+        refs=[
+            W("Double pendulum"), W("Chaos theory"), W("Lagrangian mechanics"), W("Runge–Kutta methods"), W("Lyapunov exponent"), W("Butterfly effect"),
+            P("Shinbrot, Grebogi, Wisdom & Yorke (1992), Chaos in a double pendulum", "https://doi.org/10.1119/1.16860"),
+            L("Eric Weisstein, Double Pendulum (ScienceWorld)", "https://scienceworld.wolfram.com/physics/DoublePendulum.html"),
+        ],
+    ),
+    "attractors": dict(
+        refs=[
+            W("Attractor"), W("Lorenz system"), W("Rössler attractor"), W("Thomas' cyclically symmetric attractor"), W("Butterfly effect"),
+            P("Lorenz (1963), Deterministic nonperiodic flow", "https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2"),
+            P("Rössler (1976), An equation for continuous chaos", "https://doi.org/10.1016/0375-9601(76)90101-8"),
+        ],
+    ),
+    "laminar": dict(
+        refs=[
+            W("Lattice Boltzmann methods"), W("Reynolds number"), W("Kármán vortex street"), W("Strouhal number"), W("Laminar flow"), W("Navier–Stokes equations"),
+            P("Bhatnagar, Gross & Krook (1954), A model for collision processes in gases", "https://doi.org/10.1103/PhysRev.94.511"),
+            L("Krüger et al. (2017), The Lattice Boltzmann Method: Principles and Practice", "https://doi.org/10.1007/978-3-319-44649-3"),
+        ],
+    ),
+    "waves": dict(
+        refs=[
+            W("Wave equation"), W("Euler–Bernoulli beam theory"), W("Klein–Gordon equation"), W("Sine-Gordon equation"), W("Soliton"), W("Heat equation"),
+            W("Dispersion relation"), W("Boundary value problem"), W("Courant–Friedrichs–Lewy condition"), W("Symplectic integrator"),
+        ],
+    ),
     "knights-tour": dict(
         teach="""
 <h3>What to notice</h3>
@@ -192,7 +219,7 @@ def render(slug):
     if refs:
         tag = {"wiki": "Wikipedia", "paper": "Paper", "web": "Link"}
         items = "".join(
-            f'<li><a href="{u}" target="_blank" rel="noopener">{l}</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">{tag[k]}</span></li>'
+            f'<li><a href="{u}" target="_blank" rel="noopener">{l.replace("&", "&amp;")}</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">{tag[k]}</span></li>'
             for l, u, k in refs
         )
         out += f"\n<h3>References &amp; further reading</h3>\n<ul>{items}</ul>\n"

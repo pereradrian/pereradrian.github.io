@@ -120,7 +120,7 @@ for d, c in DEMOS.items():
 
 # Kit-native pages: keep the lessons block between markers inside <template id="kit-info">
 RS, RE = "<!-- refs:start -->", "<!-- refs:end -->"
-NATIVE = ["vae", "reaction-diffusion", "mandelbulb", "collatz", "primes", "roots", "knights-tour"]
+NATIVE = ["vae", "reaction-diffusion", "mandelbulb", "collatz", "primes", "roots", "knights-tour", "attractors", "pendulum", "laminar", "waves"]
 for d in NATIVE:
     p = ROOT / d / "index.html"
     html = re.sub(rf"\s*{re.escape(RS)}.*?{re.escape(RE)}", "", p.read_text(encoding="utf8"), flags=re.S)

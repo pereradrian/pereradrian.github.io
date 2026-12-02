@@ -9,7 +9,7 @@ const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const wrap = (x, m) => (m <= 1 ? 0 : ((((x + m / 2) % m) + m) % m) - m / 2);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const cv = await fetch("/cv.json").then((r) => r.json());
+const cv = await fetch("/cv.json", { cache: "no-cache" }).then((r) => r.json());
 const projects = cv.projects.filter((p) => p.gallery !== false);
 $("count").textContent = projects.length;
 
@@ -86,18 +86,7 @@ grid.rotation.x = -Math.PI / 2;
 grid.position.y = -2.35;
 world.add(grid);
 
-// the old "JS Worlds" torus lives on as the Lab's horizon
-const torusMat = new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false,
-  uniforms: { uAccent: { value: new THREE.Color("#7cc4ff") }, uBg: { value: palette.bg.clone() }, uTime: { value: 0 } },
-  vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
-  fragmentShader: `uniform vec3 uAccent; uniform vec3 uBg; varying vec3 vN; varying vec3 vV;
-    void main(){ float f = pow(1. - abs(dot(vN, vV)), 3.2); gl_FragColor = vec4(uAccent, f*.45); }`,
-});
-const torus = new THREE.Mesh(new THREE.TorusGeometry(16, 1.4, 48, 200), torusMat);
-torus.position.set(0, 7, -60);
-torus.rotation.set(1.15, 0, 0.2);
-world.add(torus);
+
 
 // ---------------------------------------------------------------- portals
 const portalVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
@@ -411,7 +400,6 @@ KIT.onTheme(() => {
   scene.fog.color.copy(palette.bg);
   dustMat.uniforms.uColor.value.copy(palette.text);
   gridMat.uniforms.uColor.value.copy(palette.text);
-  torusMat.uniforms.uBg.value.copy(palette.bg);
   items.forEach((it) => { it.mat.uniforms.uBg.value.copy(palette.bg); it.mat.uniforms.uLight.value = palette.light ? 1 : 0; it.lbl.redraw(); });
   const f = focused(); if (f) document.documentElement.style.setProperty("--k-accent", f.p.accent);
 });
@@ -476,9 +464,6 @@ function frame() {
     it.label.material.opacity = narrow ? 0 : fade * it.vis * (0.35 + 0.65 * it.focus);
     it.holder.visible = u.uAlpha.value > 0.002;
   }
-  if (f) { tmpCol.copy(f.accent); torusMat.uniforms.uAccent.value.lerp(tmpCol, 1 - Math.exp(-2 * dt)); }
-  torus.rotation.z += dt * 0.03;
-  torus.rotation.x = 1.15 + Math.sin(t * 0.1) * 0.05;
   world.rotation.y = rot * -0.02;
   dustMat.uniforms.uTime.value = t;
   gridMat.uniforms.uTime.value = t;

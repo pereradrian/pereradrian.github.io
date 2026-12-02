@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Double Pendulum — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="A chaotic double pendulum with an optional twin started a hair away: watch tiny differences blow up. Drag the bobs, change masses, lengths and damping.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Double Pendulum" data-slug="pendulum" data-accent="#ff9f5c" data-accent-light="#c2570c"></script>
+  <style>
+    .dp-params { left: 16px; bottom: 16px; width: 250px; display: grid; gap: 12px; }
+    .dp-stat { position: fixed; right: 16px; top: 64px; z-index: 40; text-align: right; line-height: 1.7; }
+    @media (max-width: 1100px) and (min-width: 761px) { .dp-params { bottom: auto; top: 64px; } }
+    @media (max-width: 760px) { .dp-params { display: none; } .dp-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .dp-stat { top: 56px; right: 10px; font-size: 11px; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+
+  <div class="kit-panel dp-params" id="params">
+    <div class="kit-field"><label>Damping <output id="cv"></output></label><input class="kit-range" id="damp" type="range" min="0" max="1.2" step="0.01" value="0"></div>
+    <div class="kit-field"><label>Mass ratio m₂/m₁ <output id="mv"></output></label><input class="kit-range" id="mr" type="range" min="0.2" max="4" step="0.05" value="1"></div>
+    <div class="kit-field"><label>Length ratio l₂/l₁ <output id="lv"></output></label><input class="kit-range" id="lr" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
+    <div class="kit-field"><label>Gravity g <output id="gv"></output></label><input class="kit-range" id="g" type="range" min="2" max="20" step="0.1" value="9.81"></div>
+    <div class="kit-field"><label>Time scale <output id="tv"></output></label><input class="kit-range" id="ts" type="range" min="0.1" max="2" step="0.05" value="1"></div>
+  </div>
+  <div class="kit-stat dp-stat" id="stat"></div>
+
+  <div class="kit-dock">
+    <div class="kit-chips" id="presets"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-chip" id="twin" aria-pressed="true">Chaos twin</button>
+    <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
+    <button class="kit-btn is-icon" id="reset" title="Reset (R)"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Chaos · Classical mechanics</p>
+    <h2>Double Pendulum</h2>
+    <p>Two rigid rods hinged end to end. The system has only two degrees of freedom and obeys exact, deterministic equations — and yet for large swings it is <b>chaotic</b>: two starts that differ by a millionth of a radian end up in completely different places after a few swings.</p>
+    <div class="kit-math">L = ½(m₁+m₂)l₁²θ̇₁² + ½m₂l₂²θ̇₂² + m₂l₁l₂θ̇₁θ̇₂cos(θ₁−θ₂)
+      + (m₁+m₂)g l₁cosθ₁ + m₂g l₂cosθ₂
+d/dt ∂L/∂θ̇ᵢ = ∂L/∂θᵢ − c·θ̇ᵢ     (c = damping)</div>
+    <h3>How to play</h3>
+    <ul>
+      <li><b>Drag a bob</b> to choose the initial angles; release to launch.</li>
+      <li><b>Chaos twin</b> adds a second pendulum started 10⁻⁶ rad away. The readout shows how far apart they are.</li>
+      <li>Raise the <b>damping</b> to watch the motion spiral to rest, or set it to 0 to conserve energy (the readout should stay constant, a check on the integrator).</li>
+    </ul>
+    <p>Integrated with 4th-order Runge–Kutta using 8 sub-steps per frame.</p>
+  <!-- refs:start -->
+
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Double_pendulum" target="_blank" rel="noopener">Double pendulum</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Chaos_theory" target="_blank" rel="noopener">Chaos theory</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics" target="_blank" rel="noopener">Lagrangian mechanics</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods" target="_blank" rel="noopener">Runge–Kutta methods</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Lyapunov_exponent" target="_blank" rel="noopener">Lyapunov exponent</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Butterfly_effect" target="_blank" rel="noopener">Butterfly effect</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1119/1.16860" target="_blank" rel="noopener">Shinbrot, Grebogi, Wisdom &amp; Yorke (1992), Chaos in a double pendulum</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://scienceworld.wolfram.com/physics/DoublePendulum.html" target="_blank" rel="noopener">Eric Weisstein, Double Pendulum (ScienceWorld)</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
+  </template>
+  <script type="module" src="pendulum.js"></script>
+</body>
+</html>

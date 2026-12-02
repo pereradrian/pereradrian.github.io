@@ -351,6 +351,70 @@
       "cv": false
     },
     {
+      "slug": "attractors",
+      "title": "Strange Attractors",
+      "category": "Math",
+      "url": "/attractors/",
+      "accent": "#7c9cff",
+      "tagline": "Chaos you can orbit",
+      "description": "Thousands of particles flowing on the Lorenz, Rössler, Thomas, Aizawa and Halvorsen attractors. Start them in a tiny blob and watch chaos tear it apart.",
+      "tags": [
+        "Chaos",
+        "Dynamical systems",
+        "Canvas"
+      ],
+      "featured": false,
+      "cv": false
+    },
+    {
+      "slug": "pendulum",
+      "title": "Double Pendulum",
+      "category": "Physics",
+      "url": "/pendulum/",
+      "accent": "#ff9f5c",
+      "tagline": "Two rods, infinite surprises",
+      "description": "A chaotic double pendulum with an optional twin started 10⁻⁶ rad away. Drag the bobs, change masses, lengths, gravity and damping.",
+      "tags": [
+        "Chaos",
+        "Mechanics",
+        "RK4"
+      ],
+      "featured": false,
+      "cv": false
+    },
+    {
+      "slug": "laminar",
+      "title": "Laminar Flow",
+      "category": "Physics",
+      "url": "/laminar/",
+      "accent": "#4fc3f7",
+      "tagline": "From creeping flow to vortex streets",
+      "description": "A lattice-Boltzmann fluid solver. Sweep the Reynolds number, switch between walls and open flow, and paint your own obstacles.",
+      "tags": [
+        "Fluids",
+        "Lattice Boltzmann",
+        "Canvas"
+      ],
+      "featured": false,
+      "cv": false
+    },
+    {
+      "slug": "waves",
+      "title": "Waves on a Ring",
+      "category": "Physics",
+      "url": "/waves/",
+      "accent": "#5eead4",
+      "tagline": "PDEs with any boundary you like",
+      "description": "Wave, elastic-beam, Klein–Gordon, sine-Gordon and heat equations on a ring or a string — with or without damping, with different initial shapes and boundary conditions.",
+      "tags": [
+        "PDE",
+        "Elasticity",
+        "Solitons"
+      ],
+      "featured": false,
+      "cv": false
+    },
+    {
       "slug": "penrose",
       "title": "Penrose Field",
       "category": "Math",
