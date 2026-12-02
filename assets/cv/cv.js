@@ -98,43 +98,6 @@ function labCards(cv) {
     </a>`).join("");
 }
 
-// Ambient flow-field for the Lab band (cheap 2-D canvas, paused when off-screen).
-function labBackground(canvas, accents) {
-  const ctx = canvas.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w = 0, h = 0, dpr = 1, visible = false, t = 0;
-  const N = 420;
-  const pts = Array.from({ length: N }, (_, i) => ({ x: Math.random(), y: Math.random(), c: accents[i % accents.length], a: Math.random() }));
-  const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#07090c"; ctx.fillRect(0, 0, w, h);
-  };
-  const field = (x, y) => Math.sin(x * 3.1 + t * .3) * Math.cos(y * 2.7 - t * .2) * 2.4 + Math.sin((x + y) * 1.3 + t * .1);
-  const step = () => {
-    if (!visible) return;
-    t += .008;
-    ctx.fillStyle = "rgba(7,9,12,0.06)";
-    ctx.fillRect(0, 0, w, h);
-    for (const p of pts) {
-      const ang = field(p.x * 2, p.y * 2);
-      const nx = p.x + Math.cos(ang) * .0016 * (h / w), ny = p.y + Math.sin(ang) * .0016;
-      ctx.strokeStyle = p.c; ctx.globalAlpha = .35 + .35 * p.a; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(p.x * w, p.y * h); ctx.lineTo(nx * w, ny * h); ctx.stroke();
-      p.x = nx; p.y = ny;
-      if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1 || Math.random() < .003) { p.x = Math.random(); p.y = Math.random(); }
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(step);
-  };
-  resize();
-  addEventListener("resize", resize);
-  if (reduce) return;
-  new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(step); }).observe(canvas);
-}
-
 async function main() {
   const cv = await fetch("/cv.json", { cache: "no-cache" }).then((r) => r.json());
   document.getElementById("hero").innerHTML = hero(cv);
@@ -147,7 +110,6 @@ async function main() {
   img.onerror = fallback;
   if (img.complete && img.naturalWidth === 0) fallback();
 
-  labBackground(document.querySelector(".lab-bg"), cv.projects.filter((p) => p.featured).map((p) => p.accent));
 
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((n) => io.observe(n));

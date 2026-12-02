@@ -1,7 +1,7 @@
 /* CV page — screen + print. Uses tokens from /assets/kit/kit.css */
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body.kit { min-height: 100vh; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; background-attachment: fixed; }
+body.kit { min-height: 100vh; }
 
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--text); color: var(--bg) !important; padding: 8px 12px; border-radius: 6px; }
@@ -57,15 +57,10 @@ body.kit { min-height: 100vh; background-image: linear-gradient(var(--grid) 1px,
 }
 
 /* ---------- lab band ---------- */
-.lab-band { position: relative; margin: 24px -24px 32px; padding: 56px 24px; border-radius: 28px; overflow: hidden; background: #07090c; color: #e6e9ee; isolation: isolate; }
-:root[data-theme="light"] .lab-band { background: #0d1016; }
-.lab-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .9; }
+.lab-band { position: relative; margin: 24px -24px 32px; padding: 48px 24px; border-radius: 24px; background: rgba(var(--bg-rgb), .78); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .lab-inner { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 40px; align-items: center; }
-.lab-copy .kit-eyebrow { color: #8b94a1; }
 .lab-copy h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; margin: 10px 0 12px; }
-.lab-sub { color: #a5adb9; margin: 0 0 24px; font-size: 15px; }
-.lab-band .kit-btn.is-primary { background: #e6e9ee; color: #0a0c0f; }
-.lab-band .kit-btn.is-primary:hover { background: var(--k-accent); }
+.lab-sub { color: var(--k-muted); margin: 0 0 24px; font-size: 15px; }
 .lab-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; perspective: 900px; }
 .lab-card { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; text-decoration: none !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .1); transform: rotateY(-8deg) translateZ(0); transition: transform .5s var(--ease), box-shadow .5s var(--ease); background: #111; }
 .lab-card:nth-child(2n) { transform: rotateY(-8deg) translateY(18px); }

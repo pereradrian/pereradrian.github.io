@@ -586,22 +586,6 @@
       "gallery": false
     },
     {
-      "slug": "subastas",
-      "title": "Poxas do BOE",
-      "category": "Tools",
-      "url": "/subastas_boe/",
-      "accent": "#a78bfa",
-      "tagline": "Spanish public auctions explorer",
-      "description": "A searchable, filterable table of public auctions published in the Spanish BOE — vehicles, real estate and other goods.",
-      "tags": [
-        "Data",
-        "React"
-      ],
-      "featured": false,
-      "cv": false,
-      "gallery": false
-    },
-    {
       "slug": "topop",
       "title": "Topop",
       "category": "Tools",

@@ -83,7 +83,7 @@ const COMMON_FS = `uniform vec3 uA; uniform vec3 uB; uniform float uMix; uniform
 const flock = new THREE.Points(trailGeo, mat(
   `attribute float k; attribute float h; uniform float uPR; varying float vA; varying float vH;
    void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv;
-     gl_PointSize = clamp(120. * mix(1., .22, k) * uPR / -mv.z, 1.5, 18.); vA = mix(1., 0., k); }`,
+     gl_PointSize = clamp(70. * mix(1., .3, k) * uPR / -mv.z, 1.5, 11.); vA = mix(.8, 0., k); }`,
   `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .02, d)); }`));
 flock.frustumCulled = false; scene.add(flock);
 
@@ -96,7 +96,7 @@ for (let i = 0; i < DUST; i++) {
 const dustGeo = new THREE.BufferGeometry();
 dustGeo.setAttribute("position", new THREE.BufferAttribute(dust, 3)); dustGeo.setAttribute("h", new THREE.BufferAttribute(dh, 1));
 const dustPts = new THREE.Points(dustGeo, mat(
-  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(40. * uPR / -mv.z, 1.5, 6.); vA = smoothstep(160., 10., -mv.z) * 0.85; }`,
+  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(40. * uPR / -mv.z, 1.5, 6.); vA = smoothstep(160., 10., -mv.z) * 0.55; }`,
   `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .0, d)); }`));
 dustPts.frustumCulled = false; scene.add(dustPts);
 
@@ -104,7 +104,7 @@ dustPts.frustumCulled = false; scene.add(dustPts);
 const RINGS = 16, ringGroup = new THREE.Group(); scene.add(ringGroup);
 const ringPts = []; for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU; ringPts.push(new THREE.Vector3(Math.cos(a), Math.sin(a), 0)); }
 const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
-const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(140., 15., -mv.z) * 0.95; }`,
+const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(140., 15., -mv.z) * 0.5; }`,
   `${COMMON_FS} void main(){ gl_FragColor = vec4(tint(), vA); }`);
 for (let i = 0; i < RINGS; i++) {
   const u = (i + 0.5) / RINGS, c = G(u), t = G(u + 0.01).sub(G(u - 0.01)).normalize();
@@ -118,7 +118,7 @@ function applyTheme() {
   uniforms.uLight.value = light ? 1 : 0;
   uniforms.uA.value.set(light ? "#1d6fd6" : "#7cc4ff"); uniforms.uB.value.set(light ? "#c2570c" : "#ff9f5c");
   for (const m of [flock.material, dustPts.material, ringMat]) m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-  canvas.style.opacity = light ? "0.75" : "0.9"; dirty = true;
+  canvas.style.opacity = light ? "0.55" : "0.6"; dirty = true;
 }
 
 // ------------------------------------------------------------ scroll -> state
@@ -134,15 +134,15 @@ const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tmp = new THREE.Vector
 function draw() {
   const s = cur;
   // camera: a little behind the flock leader, looking ahead along the guide curve
-  G(s - 0.03, tA); tA.y += 2.2; tA.x += Math.sin(s * 25) * 0.8;
+  G(s - 0.03, tA); tA.y += 2.2; tA.x += Math.sin(s * 25) * 0.4;
   G(s + 0.05, tB);
-  const warp = reduce ? 0 : Math.min(1, Math.abs(target - cur) * 55);
-  camera.fov = baseFov + 24 * warp; camera.updateProjectionMatrix();
-  camera.position.copy(tA); camera.up.set(Math.sin(s * 9) * 0.12, 1, 0).normalize(); camera.lookAt(tB);
+  const warp = reduce ? 0 : Math.min(1, Math.abs(target - cur) * 28);
+  camera.fov = baseFov + 5 * warp; camera.updateProjectionMatrix();
+  camera.position.copy(tA); camera.up.set(Math.sin(s * 9) * 0.05, 1, 0).normalize(); camera.lookAt(tB);
   uniforms.uMix.value = 0.5 - 0.5 * Math.cos(s * Math.PI * 2);
   if (frames) {
     for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) {
-      const ft = Math.max(0, s * (F - 1) - j * 2.4), f0 = Math.floor(ft), f1 = Math.min(F - 1, f0 + 1), k = ft - f0, o = (i * K + j) * 3;
+      const ft = Math.max(0, s * (F - 1) - j * 1.6), f0 = Math.floor(ft), f1 = Math.min(F - 1, f0 + 1), k = ft - f0, o = (i * K + j) * 3;
       for (let c = 0; c < 3; c++) { const x0 = frames[(f0 * N + i) * 3 + c]; trailPos[o + c] = x0 + (frames[(f1 * N + i) * 3 + c] - x0) * k; }
     }
     trailGeo.attributes.position.needsUpdate = true;
@@ -154,7 +154,7 @@ function schedule() { if (!raf) raf = requestAnimationFrame(tick); }
 function tick() {
   raf = 0;
   const d = target - cur;
-  if (reduce) cur = target; else cur += d * 0.085;
+  if (reduce) cur = target; else cur += d * 0.04;
   if (Math.abs(target - cur) < 2e-5) cur = target;
   draw(); dirty = false;
   if (cur !== target || dirty) schedule();
