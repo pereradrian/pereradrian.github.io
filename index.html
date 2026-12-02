@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="/assets/cv/cv.css">
 </head>
 <body class="kit">
+  <canvas id="bg" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="cv-header" id="top">
@@ -84,6 +85,8 @@
   </footer>
 
   <noscript><p style="padding:24px">This CV is rendered from <a href="cv.json">cv.json</a>; please enable JavaScript to view it.</p></noscript>
+  <script type="importmap">{ "imports": { "three": "/assets/vendor/three.module.min.js" } }</script>
   <script src="/assets/cv/cv.js" type="module"></script>
+  <script src="/assets/cv/bg.js" type="module"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body.kit { min-height: 100vh; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; background-attachment: fixed; }
 
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--text); color: var(--bg) !important; padding: 8px 12px; border-radius: 6px; }
 .skip:focus { left: 8px; }
 
@@ -178,7 +179,7 @@ body.kit { min-height: 100vh; background-image: linear-gradient(var(--grid) 1px,
   }
   html { scroll-behavior: auto; }
   body.kit { background: #fff !important; color: #111; font-size: 9.4pt; line-height: 1.34; }
-  .cv-header, .lab-band, .no-print, .skip, .pub-fig, .hero-photo-cap, .cv-footer > .no-print { display: none !important; }
+  #bg, .cv-header, .lab-band, .no-print, .skip, .pub-fig, .hero-photo-cap, .cv-footer > .no-print { display: none !important; }
   .print-only { display: block; }
   .reveal { opacity: 1 !important; transform: none !important; }
   a { color: inherit !important; text-decoration: none !important; }
