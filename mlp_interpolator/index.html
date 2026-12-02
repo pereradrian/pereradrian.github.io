@@ -2,14 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/mlp_interpolator/neuron.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MLP interpolation</title>
     <script type="module" crossorigin src="/mlp_interpolator/assets/index-CbXyblP0.js"></script>
     <link rel="stylesheet" crossorigin href="/mlp_interpolator/assets/index-CRn0yyg-.css">
+      <!-- kit:start -->
+    <link rel="icon" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/kit/kit.css">
+    <link rel="stylesheet" href="/mlp_interpolator/kit-overrides.css">
+    <script src="/assets/kit/kit.js" data-title="MLP Interpolator" data-slug="mlp" data-accent="#ff5ca8" data-accent-light="#c2185b"></script>
+    <!-- kit:end -->
   </head>
   <body>
     <div id="root"></div>
+      <!-- kit:start -->
+    <template id="kit-info">
+<p class="kit-eyebrow">Machine learning · React</p>
+<h2>MLP Interpolator</h2>
+<p>A small multi-layer perceptron learns a 1-D function from the points you place. Each training step runs a forward pass, measures the squared error and back-propagates its gradient through every weight — you can watch the network diagram and the fitted curve change as it learns.</p>
+<div class="kit-math">ŷ = W₃ σ(W₂ σ(W₁ x + b₁) + b₂) + b₃
+L = ½ Σ (ŷᵢ − yᵢ)²,   W ← W − η ∂L/∂W</div>
+<ul><li>Click in the <b>Training data</b> box to add points; <kbd>Ctrl</kbd>+<kbd>Z</kbd> removes the last one.</li><li>Use the buttons to evaluate, train and reset the network.</li></ul>
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Learning is curve-fitting.</b> The network starts with random weights and moves them downhill along the error surface — one tiny step per training iteration.</li>
+  <li><b>Capacity matters.</b> With too few neurons the curve underfits; with many it can hit every point and wiggle wildly in between (overfitting).</li>
+  <li><b>Universality.</b> A single hidden layer with enough neurons can approximate any continuous function on a bounded interval.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Backpropagation" target="_blank" rel="noopener">Backpropagation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Universal_approximation_theorem" target="_blank" rel="noopener">Universal approximation theorem</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Multilayer_perceptron" target="_blank" rel="noopener">Multilayer perceptron</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams (1986), Learning representations by back-propagating errors</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://doi.org/10.1007/BF02551274" target="_blank" rel="noopener">Cybenko (1989), Approximation by superpositions of a sigmoidal function</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+    </template>
+    <!-- kit:end -->
   </body>
 </html>
 

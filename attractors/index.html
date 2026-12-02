@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Strange Attractors — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="Thousands of particles flowing on the Lorenz, Rössler, Thomas, Aizawa and Halvorsen attractors. Watch a cloud of nearby particles get stretched and folded by chaos.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Strange Attractors" data-slug="attractors" data-accent="#7c9cff" data-accent-light="#2f4fd0"></script>
+  <style>
+    .at-params { left: 16px; bottom: 16px; width: 250px; display: grid; gap: 12px; }
+    .at-stat { position: fixed; right: 16px; top: 64px; z-index: 40; text-align: right; line-height: 1.7; }
+    @media (max-width: 1100px) and (min-width: 761px) { .at-params { bottom: auto; top: 64px; } }
+    @media (max-width: 760px) { .at-params { display: none; } .at-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .at-stat { top: 56px; right: 10px; font-size: 11px; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-panel at-params" id="params">
+    <div class="kit-field"><label><span id="pname">Parameter</span> <output id="pv"></output></label><input class="kit-range" id="p" type="range"></div>
+    <div class="kit-field"><label>Particles <output id="nv"></output></label><input class="kit-range" id="n" type="range" min="200" max="6000" step="100" value="2500"></div>
+    <div class="kit-field"><label>Trail length <output id="tv"></output></label><input class="kit-range" id="t" type="range" min="0.02" max="0.4" step="0.01" value="0.12"></div>
+    <div class="kit-field"><label>Speed <output id="sv"></output></label><input class="kit-range" id="s" type="range" min="0.2" max="3" step="0.05" value="1"></div>
+  </div>
+  <div class="kit-stat at-stat" id="stat"></div>
+
+  <div class="kit-dock">
+    <div class="kit-chips" id="systems"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="spin" title="Auto-rotate" aria-pressed="true"></button>
+    <button class="kit-btn is-icon" id="reseed" title="Reseed (R)"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Chaos · Dynamical systems</p>
+    <h2>Strange Attractors</h2>
+    <p>A dynamical system ẋ = f(x) in three dimensions can have a set towards which nearly every trajectory is drawn — an <b>attractor</b>. For chaotic systems this set is a <b>strange attractor</b>: bounded, never repeating, and with fractal structure.</p>
+    <div class="kit-math">Lorenz   ẋ = σ(y − x)   ẏ = x(ρ − z) − y   ż = xy − βz
+Rössler  ẋ = −y − z   ẏ = x + ay   ż = b + z(x − c)
+Thomas   ẋ = sin y − bx   ẏ = sin z − by   ż = sin x − bz</div>
+    <h3>What to notice</h3>
+    <ul>
+      <li><b>Sensitive dependence.</b> Every particle starts at a slightly different point. Within seconds neighbours that began almost on top of each other end up on opposite lobes of the attractor — the butterfly effect that Lorenz found in his 1963 weather model.</li>
+      <li><b>Order inside chaos.</b> Despite that unpredictability, the <i>shape</i> is stable: all particles end up on the same two-lobed (Lorenz) or spiral band (Rössler) structure.</li>
+      <li><b>Bifurcations.</b> Move the parameter slider: Lorenz with ρ &lt; 24.7 settles to a fixed point, Rössler with c &lt; 4 becomes a simple loop, Thomas with b &gt; 0.208 collapses to rest.</li>
+    </ul>
+    <p>Each particle is integrated with 4th-order Runge–Kutta; drag to orbit, scroll to zoom.</p>
+  <!-- refs:start -->
+
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Attractor" target="_blank" rel="noopener">Attractor</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Lorenz_system" target="_blank" rel="noopener">Lorenz system</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/R%C3%B6ssler_attractor" target="_blank" rel="noopener">Rössler attractor</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Thomas%27_cyclically_symmetric_attractor" target="_blank" rel="noopener">Thomas' cyclically symmetric attractor</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Butterfly_effect" target="_blank" rel="noopener">Butterfly effect</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2" target="_blank" rel="noopener">Lorenz (1963), Deterministic nonperiodic flow</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://doi.org/10.1016/0375-9601(76)90101-8" target="_blank" rel="noopener">Rössler (1976), An equation for continuous chaos</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+<!-- refs:end -->
+  </template>
+  <script type="module" src="attractors.js"></script>
+</body>
+</html>

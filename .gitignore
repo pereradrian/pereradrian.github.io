@@ -2,3 +2,5 @@ cv_en.html
 cv_es.html
 cv_amp.pdf
 *.pdf
+!assets/**/*.pdf
+!doc/*.pdf

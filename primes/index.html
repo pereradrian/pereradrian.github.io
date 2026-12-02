@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Prime Spirals — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="The primes on Ulam and Sacks spirals and in polar coordinates, where hidden structure appears as spiral arms and rays.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Prime Spirals" data-slug="primes" data-accent="#5cc8ff" data-accent-light="#0b6fb0"></script>
+  <style>
+    .pr-stat { position: fixed; left: 16px; bottom: 20px; z-index: 40; }
+    @media (max-width: 760px) { .pr-stat { left: 12px; bottom: 76px; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-stat pr-stat" id="stat"></div>
+  <div class="kit-dock">
+    <div class="kit-chips" id="modes"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="auto" title="Auto-zoom" aria-pressed="true"></button>
+    <button class="kit-btn is-icon" id="hl" title="Highlight twin primes" aria-pressed="false"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Number theory · Canvas</p>
+    <h2>Prime Spirals</h2>
+    <p>Primes look random one by one, yet arranging the integers geometrically reveals structure.</p>
+    <ul>
+      <li><b>Ulam spiral</b> — write 1, 2, 3, … on a square spiral and mark the primes. Diagonal lines appear: quadratic polynomials like 4n² − 2n + 41 that are unusually rich in primes.</li>
+      <li><b>Sacks spiral</b> — put n at radius √n and angle 2π√n. Perfect squares line up on one ray and prime-rich curves sweep around it.</li>
+      <li><b>Polar</b> — plot each prime p at (r, θ) = (p, p radians). Zooming out shows spiral arms, then straight rays: rational approximations of 2π (44/7, 710/113) combined with Dirichlet's theorem on primes in arithmetic progressions.</li>
+    </ul>
+    <div class="kit-math">Polar:  (r, θ) = (p, p)
+Sacks:  (r, θ) = (√n, 2π√n)</div>
+    <p>Scroll or pinch to zoom, drag to pan. <b>Twin primes</b> (p, p+2 both prime) are highlighted on demand.</p>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Ulam's doodle.</b> Stanisław Ulam discovered the diagonal lines in 1963 while bored in a meeting. They come from quadratics such as n² + n + 41 that produce many primes.</li>
+  <li><b>Residue classes.</b> Primes avoid multiples of small numbers, so they cluster on arms of constant residue; Dirichlet proved every coprime residue class contains infinitely many primes.</li>
+  <li><b>π shows up.</b> In polar mode the arms are rays because 355/113 ≈ π is an extremely good rational approximation: p and p + 710 sit almost at the same angle.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Ulam_spiral" target="_blank" rel="noopener">Ulam spiral</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions" target="_blank" rel="noopener">Dirichlet's theorem on arithmetic progressions</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Prime_number_theorem" target="_blank" rel="noopener">Prime number theorem</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.2307/2312120" target="_blank" rel="noopener">Stein, Ulam &amp; Wells (1964), A visual display of some properties of the distribution of primes</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+<!-- refs:end -->
+  </template>
+
+  <script type="module" src="primes.js"></script>
+</body>
+</html>

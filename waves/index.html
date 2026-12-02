@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Rings &amp; Strings — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="Wave, elastic-beam, Klein–Gordon, sine-Gordon and heat equations on a ring or a string, with adjustable damping, initial shapes and boundary conditions.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Rings &amp; Strings" data-slug="waves" data-accent="#5eead4" data-accent-light="#0f766e"></script>
+  <style>
+    .wv-params { left: 16px; top: 64px; width: 250px; display: grid; gap: 12px; }
+    .wv-eq { position: fixed; right: 16px; top: 64px; z-index: 40; text-align: right; max-width: 330px; }
+    .wv-eq .kit-math { margin: 6px 0 0; text-align: left; font-size: 12px; }
+    @media (max-width: 760px) { .wv-params { display: none; top: auto; } .wv-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .wv-eq { left: 10px; right: 10px; top: 54px; max-width: none; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+
+  <div class="kit-panel wv-params" id="params">
+    <div class="kit-field"><label>Damping γ <output id="gv"></output></label><input class="kit-range" id="gamma" type="range" min="0" max="2" step="0.01" value="0"></div>
+    <div class="kit-field" id="f-c"><label>Wave speed c <output id="cv"></output></label><input class="kit-range" id="cs" type="range" min="0.3" max="2" step="0.05" value="1"></div>
+    <div class="kit-field" id="f-k"><label>Stiffness κ <output id="kv"></output></label><input class="kit-range" id="kap" type="range" min="0.02" max="0.3" step="0.005" value="0.1"></div>
+    <div class="kit-field" id="f-m"><label>Mass m <output id="mv"></output></label><input class="kit-range" id="mass" type="range" min="0" max="4" step="0.05" value="1.5"></div>
+    <div class="kit-field" id="f-d"><label>Diffusion D <output id="dv"></output></label><input class="kit-range" id="dif" type="range" min="0.01" max="0.4" step="0.01" value="0.1"></div>
+    <div class="kit-field"><label>Time scale <output id="tv"></output></label><input class="kit-range" id="ts" type="range" min="0.25" max="4" step="0.05" value="1"></div>
+    <div class="kit-field"><label>Display gain <output id="av"></output></label><input class="kit-range" id="gain" type="range" min="0.02" max="1.5" step="0.01" value="1"></div>
+  </div>
+
+  <div class="kit-stat wv-eq" id="eqbox"><span class="kit-eyebrow" id="eqname"></span><div class="kit-math" id="eqtext"></div><div id="stat" style="margin-top:6px"></div></div>
+
+  <div class="kit-dock" id="dock">
+    <div class="kit-chips" id="eqs" role="group" aria-label="Equation"></div>
+    <span class="kit-sep"></span>
+    <select class="kit-select" id="bc" aria-label="Boundary condition"></select>
+    <select class="kit-select" id="ic" aria-label="Initial condition"></select>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
+    <button class="kit-btn is-icon" id="reset" title="Restart (R)"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Partial differential equations</p>
+    <h2>Rings &amp; Strings</h2>
+    <p>The same quantity — the displacement u(x, t) of an elastic body — obeys very different laws depending on its physics. Choose an equation, a boundary condition and an initial shape, then watch what happens on the ring (and in the space–time diagram below it, where each column is a point of the ring and time runs downwards).</p>
+    <div class="kit-math">Wave          u_tt = c² u_xx − γ u_t
+Elastic beam  u_tt = −κ² u_xxxx − γ u_t
+Klein–Gordon  u_tt = c² u_xx − m² u − γ u_t
+Sine-Gordon   u_tt = c² u_xx − sin u − γ u_t
+Heat          u_t  = D u_xx</div>
+    <h3>What to notice</h3>
+    <ul>
+      <li><b>Wave:</b> a pulse splits in two halves that travel unchanged around the ring and meet again after one lap; with no damping the energy is conserved. Fixed ends reflect it upside-down, free ends reflect it unchanged.</li>
+      <li><b>Elastic beam:</b> frequency grows like ω = κk², so short wavelengths move faster than long ones: a pulse disperses into a rippling wave packet. This is bending stiffness, as in a ruler or a guitar string with stiffness.</li>
+      <li><b>Klein–Gordon:</b> the mass term gives a cut-off ω ≥ m: long waves can no longer propagate and oscillate in place.</li>
+      <li><b>Sine-Gordon:</b> a nonlinear wave equation with solitons: kinks that keep their shape, pass through one another, and even form breathers. Try <i>Kink pair</i> with γ = 0.</li>
+      <li><b>Heat:</b> only one time derivative — no waves at all; the shape just smooths out and decays.</li>
+      <li><b>Damping γ</b> turns every wave equation into a telegraph-like equation: amplitude decays as e^(−γt/2).</li>
+    </ul>
+    <h3>Boundary conditions</h3>
+    <ul><li><b>Ring (periodic):</b> u(0) = u(2π).</li><li><b>Fixed (Dirichlet):</b> u = 0 at both ends (for the beam: simply supported, u = u_xx = 0).</li><li><b>Free (Neumann):</b> u_x = 0 at both ends.</li></ul>
+    <p>Drag on the canvas to pluck the string or ring. Time stepping is symplectic Euler with the step chosen from the stability limit of each equation (CFL for waves, dt ∝ 1/κ for the beam).</p>
+  <!-- refs:start -->
+
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Wave_equation" target="_blank" rel="noopener">Wave equation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory" target="_blank" rel="noopener">Euler–Bernoulli beam theory</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation" target="_blank" rel="noopener">Klein–Gordon equation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Sine-Gordon_equation" target="_blank" rel="noopener">Sine-Gordon equation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Soliton" target="_blank" rel="noopener">Soliton</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Heat_equation" target="_blank" rel="noopener">Heat equation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Dispersion_relation" target="_blank" rel="noopener">Dispersion relation</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Boundary_value_problem" target="_blank" rel="noopener">Boundary value problem</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Courant%E2%80%93Friedrichs%E2%80%93Lewy_condition" target="_blank" rel="noopener">Courant–Friedrichs–Lewy condition</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Symplectic_integrator" target="_blank" rel="noopener">Symplectic integrator</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li></ul>
+<!-- refs:end -->
+  </template>
+  <script type="module" src="waves.js"></script>
+</body>
+</html>

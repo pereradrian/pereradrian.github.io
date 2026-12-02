@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Laminar Flow — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="A lattice-Boltzmann fluid simulation: flow past obstacles from creeping to vortex-shedding regimes. Change Reynolds number, walls, and paint your own obstacles.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Laminar Flow" data-slug="laminar" data-accent="#4fc3f7" data-accent-light="#0369a1"></script>
+  <style>
+    .lf-params { left: 16px; bottom: 16px; width: 250px; display: grid; gap: 12px; }
+    .lf-stat { position: fixed; right: 16px; top: 64px; z-index: 40; text-align: right; line-height: 1.7; }
+    @media (max-width: 1100px) and (min-width: 761px) { .lf-params { bottom: auto; top: 64px; } }
+    @media (max-width: 760px) { .lf-params { display: none; } .lf-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .lf-stat { top: 56px; right: 10px; font-size: 11px; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-panel lf-params" id="params">
+    <div class="kit-field"><label>Reynolds number <output id="rv"></output></label><input class="kit-range" id="re" type="range" min="5" max="240" step="1" value="120"></div>
+    <div class="kit-field"><label>Brush size <output id="bv"></output></label><input class="kit-range" id="b" type="range" min="1" max="8" step="1" value="3"></div>
+    <div class="kit-chips" id="bc" role="group" aria-label="Top and bottom boundaries"></div>
+    <div class="kit-chips" id="view" role="group" aria-label="Colour by"></div>
+  </div>
+  <div class="kit-stat lf-stat" id="stat"></div>
+
+  <div class="kit-dock">
+    <div class="kit-chips" id="shapes"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
+    <button class="kit-btn is-icon" id="reset" title="Restart (R)"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Fluid dynamics · Lattice Boltzmann</p>
+    <h2>Laminar Flow</h2>
+    <p>Instead of solving the Navier–Stokes equations directly, the <b>lattice Boltzmann method</b> tracks populations of fictitious particles moving along 9 fixed directions on a grid. They stream to neighbours and then relax towards a local equilibrium — and the macroscopic fluid emerges from the first moments (density, velocity).</p>
+    <div class="kit-math">fᵢ(x + cᵢ, t + 1) = fᵢ(x, t) − (fᵢ − fᵢ^eq)/τ        (BGK collision)
+ν = (τ − ½)/3        Re = U·D / ν</div>
+    <h3>What to notice</h3>
+    <ul>
+      <li><b>Re ≲ 5:</b> “creeping” flow hugs the obstacle with no wake.</li>
+      <li><b>Re ≈ 10–45:</b> a steady pair of attached vortices grows behind it.</li>
+      <li><b>Re ≳ 50:</b> the wake becomes unstable and sheds alternating vortices — the Kármán vortex street, at a Strouhal number St = fD/U ≈ 0.2. The readout estimates it from a probe behind the obstacle.</li>
+      <li><b>Boundaries:</b> “No-slip walls” make a channel (a boundary layer forms at top and bottom); “Periodic” removes them to mimic open flow.</li>
+    </ul>
+    <h3>Try this</h3>
+    <ul><li>Drag on the canvas to paint obstacles, right-click (or hold Shift) to erase.</li><li>A flat plate and a square shed more violently than a smooth cylinder.</li></ul>
+    <p>The grid is 280×120 cells; inflow on the left, zero-gradient outflow on the right, bounce-back on solid cells.</p>
+  <!-- refs:start -->
+
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Lattice_Boltzmann_methods" target="_blank" rel="noopener">Lattice Boltzmann methods</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Reynolds_number" target="_blank" rel="noopener">Reynolds number</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street" target="_blank" rel="noopener">Kármán vortex street</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Strouhal_number" target="_blank" rel="noopener">Strouhal number</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Laminar_flow" target="_blank" rel="noopener">Laminar flow</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_equations" target="_blank" rel="noopener">Navier–Stokes equations</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1103/PhysRev.94.511" target="_blank" rel="noopener">Bhatnagar, Gross &amp; Krook (1954), A model for collision processes in gases</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://doi.org/10.1007/978-3-319-44649-3" target="_blank" rel="noopener">Krüger et al. (2017), The Lattice Boltzmann Method: Principles and Practice</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
+  </template>
+  <script type="module" src="laminar.js"></script>
+</body>
+</html>

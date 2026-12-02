@@ -12,10 +12,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
     <script type="module" crossorigin src="/penrose_tiling/assets/index-DiHNZJYY.js"></script>
     <link rel="stylesheet" crossorigin href="/penrose_tiling/assets/index-B2CcTdsC.css">
+      <!-- kit:start -->
+    <link rel="icon" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/kit/kit.css">
+    <script src="/assets/kit/kit.js" data-title="Penrose Field" data-slug="penrose" data-accent="#7fd1c7" data-accent-light="#1f7a70" data-dark-class="true"></script>
+    <!-- kit:end -->
   </head>
 
   <body>
     <div id="root"></div>
+      <!-- kit:start -->
+    <template id="kit-info">
+<p class="kit-eyebrow">Math · Aperiodic tilings</p>
+<h2>Penrose Field</h2>
+<p>Penrose's kite-and-dart tiling (P2) covers the plane with just two shapes yet never repeats periodically. Its structure is governed by the golden ratio φ = (1 + √5)/2: the ratio of kites to darts tends to φ, and every finite patch appears again infinitely often.</p>
+<p>The field is built by <b>deflation</b>: starting from a “sun” or “star”, every Robinson triangle is repeatedly split into smaller triangles scaled by 1/φ, and pairs of triangles form the kites and darts.</p>
+<div class="kit-math">kites : darts  →  φ ≈ 1.618
+each step scales tiles by 1/φ ≈ 0.618</div>
+<p>Click to start the field; change the kite and dart colours or regenerate it from the controls.</p>
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Order without repetition.</b> The tiling has five-fold symmetry — impossible for any periodic tiling — and no translation maps it onto itself.</li>
+  <li><b>Local rules, global structure.</b> Matching rules on the edges force the pattern; you can never get “stuck”, yet you can never predict a faraway patch from a nearby one.</li>
+  <li><b>Quasicrystals.</b> Real materials with this kind of order were discovered in 1982 (Shechtman, Nobel Prize 2011).</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Penrose_tiling" target="_blank" rel="noopener">Penrose tiling</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Golden_ratio" target="_blank" rel="noopener">Golden ratio</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Quasicrystal" target="_blank" rel="noopener">Quasicrystal</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://www.jstor.org/stable/24953856" target="_blank" rel="noopener">Martin Gardner (1977), Mathematical Games, Scientific American</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+    </template>
+    <!-- kit:end -->
   </body>
 
 </html>

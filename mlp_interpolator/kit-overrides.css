@@ -1,0 +1,20 @@
+/* Bring the MLP interpolator in line with the AMP kit */
+html { background: var(--bg) !important; color: var(--text) !important; font-family: var(--font-sans) !important; min-height: 100vh !important; }
+body { font-family: var(--font-sans) !important; padding: 72px 24px 32px !important; }
+h1 { font-weight: 400; letter-spacing: -.025em; font-size: clamp(26px, 3.4vw, 40px); margin: 8px 0 18px; }
+.explanation { font-size: 15px !important; max-width: 860px; margin: 0 auto 14px !important; color: var(--k-muted); line-height: 1.6; }
+.explanation b, .explanation strong { color: var(--text); font-weight: 500; }
+.left-column, .upper-section, .lower-section { border: 1px solid var(--line) !important; border-radius: 16px; background: var(--surface); }
+main h2, h2, h3 { font-family: var(--font-sans) !important; font-weight: 500 !important; color: var(--text) !important; letter-spacing: -.01em; }
+button { padding: 0 16px !important; height: 38px; margin: 6px !important; background: var(--text) !important; color: var(--bg) !important; border: 0 !important; border-radius: 10px !important; font: 500 14px var(--font-sans) !important; cursor: pointer; transition: background .2s; }
+button:hover { background: var(--k-accent) !important; color: var(--k-accent-ink) !important; }
+.kit-bar button { height: 30px; padding: 0 !important; margin: 0 !important; background: transparent !important; color: var(--text) !important; }
+.kit-bar button:hover { background: var(--line) !important; color: var(--k-accent) !important; }
+input, select { margin: 6px !important; background: transparent !important; color: var(--text) !important; border: 1px solid var(--line-strong) !important; border-radius: 8px; font: 400 14px var(--font-mono) !important; padding: 6px 8px; }
+label { margin: 6px !important; font-size: 13px !important; color: var(--k-muted); font-family: var(--font-mono); }
+a { color: var(--k-accent) !important; }
+@media (max-width: 760px) {
+  body { padding: 64px 12px 24px !important; }
+  .main-content { flex-direction: column !important; }
+  .left-column { margin-right: 0 !important; }
+}

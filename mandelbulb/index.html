@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Fractal Worlds — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="Real-time ray-marched 3-D fractals in the browser: Mandelbulb, Mandelbox, Menger sponge and Sierpinski tetrahedron.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Fractal Worlds" data-slug="mandelbulb" data-accent="#ffb347" data-accent-light="#b9650a"></script>
+  <style>
+    .mb-params { left: 16px; bottom: 16px; width: 230px; display: grid; gap: 12px; }
+    .mb-stat { position: fixed; right: 16px; bottom: 20px; z-index: 40; }
+    @media (max-width: 1100px) and (min-width: 761px) { .mb-params { bottom: auto; top: 64px; } }
+    @media (max-width: 760px) { .mb-params { display: none; } .mb-params.open { display: grid; left: 8px; right: 8px; bottom: 72px; width: auto; } .mb-stat { display: none; } }
+    @media (min-width: 761px) { #params-btn { display: none; } }
+  </style>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+
+  <div class="kit-panel mb-params" id="params">
+    <div class="kit-field"><label>Power / scale <output id="pv"></output></label><input class="kit-range" id="p" type="range" min="2" max="12" step="0.01" value="8"></div>
+    <div class="kit-field"><label>Detail <output id="dv"></output></label><input class="kit-range" id="d" type="range" min="4" max="16" step="1" value="10"></div>
+    <div class="kit-field"><label>Glow <output id="gv"></output></label><input class="kit-range" id="g" type="range" min="0" max="1" step="0.01" value="0.35"></div>
+  </div>
+
+  <div class="kit-dock">
+    <div class="kit-chips" id="kinds" role="group" aria-label="Fractal"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="spin" title="Auto-rotate" aria-pressed="true"></button>
+    <button class="kit-btn is-icon" id="breathe" title="Animate power" aria-pressed="false"></button>
+    <button class="kit-btn is-icon" id="params-btn" title="Parameters"></button>
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+  <div class="mb-stat kit-stat" id="stat"></div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Fractals · GLSL ray marching</p>
+    <h2>Fractal Worlds</h2>
+    <p>Each fractal is defined only by a <b>distance estimator</b> — a function that returns a lower bound on the distance from any point to the surface. A ray is marched from the camera, stepping by that distance until it hits, so infinitely detailed shapes render in real time without any mesh.</p>
+    <div class="kit-math">Mandelbulb:  z ← zⁿ + c   (in spherical coordinates)
+r = |z|,  θ ← n·θ,  φ ← n·φ,  r ← rⁿ
+DE ≈ ½ · log(r) · r / |dz|</div>
+    <ul>
+      <li><b>Mandelbulb</b> — the 3-D analogue of the Mandelbrot set (Nylander / White).</li>
+      <li><b>Mandelbox</b> — box-fold + sphere-fold, scaled (Tom Lowe).</li>
+      <li><b>Menger sponge</b> and <b>Sierpinski tetrahedron</b> — kaleidoscopic IFS built from plane folds.</li>
+    </ul>
+    <h3>Controls</h3>
+    <ul><li>Drag to orbit · scroll or pinch to zoom.</li><li>Rendering drops to a lower resolution while you move and sharpens when you stop.</li></ul>
+  <!-- refs:start -->
+
+<h3>What to notice</h3>
+<ul>
+  <li><b>Not a mesh.</b> There are no triangles: each pixel casts a ray and steps forward by the distance estimate, which is guaranteed not to overshoot the surface (<i>sphere tracing</i>).</li>
+  <li><b>Self-similarity.</b> Zoom in and the same bulbs appear at every scale — drag the power slider to see how the exponent n reshapes the whole object. n = 8 gives the classic Mandelbulb.</li>
+  <li><b>2-D ancestor.</b> The Mandelbrot set iterates z ← z² + c on the complex plane; the “bulb” replaces complex squaring by a power in spherical coordinates, since 3-D numbers cannot be multiplied like complex numbers.</li>
+</ul>
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Mandelbulb" target="_blank" rel="noopener">Mandelbulb</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Mandelbox" target="_blank" rel="noopener">Mandelbox</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Menger_sponge" target="_blank" rel="noopener">Menger sponge</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Mandelbrot_set" target="_blank" rel="noopener">Mandelbrot set</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Ray_marching" target="_blank" rel="noopener">Ray marching</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://doi.org/10.1007/s003710050084" target="_blank" rel="noopener">Hart (1996), Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li><li><a href="https://iquilezles.org/articles/distancefractals/" target="_blank" rel="noopener">Inigo Quilez, distance estimation for fractals</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Link</span></li></ul>
+<!-- refs:end -->
+  </template>
+
+  <script type="module" src="mb.js"></script>
+</body>
+</html>

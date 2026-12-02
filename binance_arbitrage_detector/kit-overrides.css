@@ -1,0 +1,4 @@
+/* Bring the arbitrage detector in line with the AMP kit */
+body { font-family: var(--font-sans) !important; }
+#root { padding-top: 56px; }
+.dark body, .dark #root { background-color: var(--bg); }
