@@ -9,7 +9,7 @@ Static files only — GitHub Pages serves this repository as is, no build step.
 | `/gallery/` | The Lab: floating portals in Three.js. Drag / scroll / arrows to browse, click to fly in. |
 | `/vae/` | VAE Playground — 2-D VAE on MNIST in TF.js (pretrained or trained live in the browser). |
 | `/reaction-diffusion/`, `/mandelbulb/`, `/collatz/`, `/primes/`, `/roots/`, `/knights-tour/` | New showcases built on the shared kit. |
-| `/celular_automata/`, `/penrose_tiling/`, `/mlp_interpolator/`, `/binance_arbitrage_detector/`, `/subastas_boe/`, `/js_worlds/` | Pre-built legacy demos with the kit injected. |
+| `/celular_automata/`, `/penrose_tiling/`, `/mlp_interpolator/`, `/binance_arbitrage_detector/`, `/js_worlds/` | Pre-built legacy demos with the kit injected. |
 
 ## Editing content
 

@@ -65,16 +65,6 @@ L = ½ Σ (ŷᵢ − yᵢ)²,   W ← W − η ∂L/∂W</div>
 <p>Profits shown are theoretical: fees, slippage and latency are ignored, and real opportunities vanish in milliseconds.</p>
 """,
     ),
-    "subastas_boe": dict(
-        title="Poxas do BOE", slug="subastas", accent="#a78bfa", accent_light="#6d28d9", dark_class=False,
-
-        info="""
-<p class="kit-eyebrow">Tools · Open data</p>
-<h2>Poxas do BOE</h2>
-<p>A fast, filterable table of public auctions published by the Spanish Official State Gazette (BOE): vehicles, real estate and other goods, with dates, claimed amounts and appraisal values.</p>
-<ul><li>Switch category with the tabs.</li><li>Type in the header inputs to filter any column; hover a cell to read truncated text.</li></ul>
-""",
-    ),
     "js_worlds": dict(
         title="JS Worlds (archive)", slug="", accent="#7cc4ff", accent_light="#1d6fd6", dark_class=False,
 
