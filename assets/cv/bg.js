@@ -71,28 +71,21 @@ worker.postMessage({ N, F, targets });
 const uniforms = { uA: { value: new THREE.Color("#7cc4ff") }, uB: { value: new THREE.Color("#ff9f5c") }, uMix: { value: 0 }, uLight: { value: 0 }, uPR: { value: renderer.getPixelRatio() } };
 const mat = (vs, fs) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms, vertexShader: vs, fragmentShader: fs });
 
-// flock: one segment per boid (tail -> head) + a point at the head
-const segPos = new Float32Array(N * 6), segA = new Float32Array(N * 2), segH = new Float32Array(N * 2);
-for (let i = 0; i < N; i++) { segA[i * 2] = 0; segA[i * 2 + 1] = 1; segH[i * 2] = segH[i * 2 + 1] = (i * 0.61803) % 1; }
-const segGeo = new THREE.BufferGeometry();
-segGeo.setAttribute("position", new THREE.BufferAttribute(segPos, 3).setUsage(THREE.DynamicDrawUsage));
-segGeo.setAttribute("a", new THREE.BufferAttribute(segA, 1));
-segGeo.setAttribute("h", new THREE.BufferAttribute(segH, 1));
+// flock: every boid is a comet — a bright head followed by a fading trail of points sampled back in time
+const K = 7, trailPos = new Float32Array(N * K * 3), tk = new Float32Array(N * K), th = new Float32Array(N * K);
+for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) { tk[i * K + j] = j / (K - 1); th[i * K + j] = (i * 0.61803) % 1; }
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3).setUsage(THREE.DynamicDrawUsage));
+trailGeo.setAttribute("k", new THREE.BufferAttribute(tk, 1));
+trailGeo.setAttribute("h", new THREE.BufferAttribute(th, 1));
 const COMMON_FS = `uniform vec3 uA; uniform vec3 uB; uniform float uMix; uniform float uLight; varying float vA; varying float vH;
   vec3 tint(){ vec3 c = mix(mix(uA, uB, uMix), mix(uB, uA, uMix), vH * 0.6); return mix(c, c * 0.55, uLight); }`;
-const flockLines = new THREE.LineSegments(segGeo, mat(
-  `attribute float a; attribute float h; varying float vA; varying float vH; void main(){ vA = a; vH = h; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-  `${COMMON_FS} void main(){ gl_FragColor = vec4(tint(), vA * 0.9); }`));
-flockLines.frustumCulled = false; scene.add(flockLines);
-const headGeo = new THREE.BufferGeometry();
-const headPos = new Float32Array(N * 3);
-headGeo.setAttribute("position", new THREE.BufferAttribute(headPos, 3).setUsage(THREE.DynamicDrawUsage));
-const hh = new Float32Array(N); for (let i = 0; i < N; i++) hh[i] = (i * 0.61803) % 1;
-headGeo.setAttribute("h", new THREE.BufferAttribute(hh, 1));
-const flockHeads = new THREE.Points(headGeo, mat(
-  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vA = 1.; vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(48. * uPR / -mv.z, 1.5, 9.); }`,
-  `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), smoothstep(.5, .1, d)); }`));
-flockHeads.frustumCulled = false; scene.add(flockHeads);
+const flock = new THREE.Points(trailGeo, mat(
+  `attribute float k; attribute float h; uniform float uPR; varying float vA; varying float vH;
+   void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv;
+     gl_PointSize = clamp(120. * mix(1., .22, k) * uPR / -mv.z, 1.5, 18.); vA = mix(1., 0., k); }`,
+  `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .02, d)); }`));
+flock.frustumCulled = false; scene.add(flock);
 
 // dust along the corridor (parallax)
 const DUST = small ? 1400 : 3200, dust = new Float32Array(DUST * 3), dh = new Float32Array(DUST);
@@ -103,7 +96,7 @@ for (let i = 0; i < DUST; i++) {
 const dustGeo = new THREE.BufferGeometry();
 dustGeo.setAttribute("position", new THREE.BufferAttribute(dust, 3)); dustGeo.setAttribute("h", new THREE.BufferAttribute(dh, 1));
 const dustPts = new THREE.Points(dustGeo, mat(
-  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(18. * uPR / -mv.z, 1., 4.); vA = smoothstep(150., 10., -mv.z) * 0.55; }`,
+  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(40. * uPR / -mv.z, 1.5, 6.); vA = smoothstep(160., 10., -mv.z) * 0.85; }`,
   `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .0, d)); }`));
 dustPts.frustumCulled = false; scene.add(dustPts);
 
@@ -111,7 +104,7 @@ dustPts.frustumCulled = false; scene.add(dustPts);
 const RINGS = 16, ringGroup = new THREE.Group(); scene.add(ringGroup);
 const ringPts = []; for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU; ringPts.push(new THREE.Vector3(Math.cos(a), Math.sin(a), 0)); }
 const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
-const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(120., 15., -mv.z) * 0.5; }`,
+const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(140., 15., -mv.z) * 0.95; }`,
   `${COMMON_FS} void main(){ gl_FragColor = vec4(tint(), vA); }`);
 for (let i = 0; i < RINGS; i++) {
   const u = (i + 0.5) / RINGS, c = G(u), t = G(u + 0.01).sub(G(u - 0.01)).normalize();
@@ -124,8 +117,8 @@ function applyTheme() {
   const light = KIT.theme === "light";
   uniforms.uLight.value = light ? 1 : 0;
   uniforms.uA.value.set(light ? "#1d6fd6" : "#7cc4ff"); uniforms.uB.value.set(light ? "#c2570c" : "#ff9f5c");
-  for (const m of [flockLines.material, flockHeads.material, dustPts.material, ringMat]) m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-  canvas.style.opacity = light ? "0.5" : "0.62"; dirty = true;
+  for (const m of [flock.material, dustPts.material, ringMat]) m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+  canvas.style.opacity = light ? "0.75" : "0.9"; dirty = true;
 }
 
 // ------------------------------------------------------------ scroll -> state
@@ -133,7 +126,8 @@ let target = 0, cur = 0, dirty = true;
 const forced = new URLSearchParams(location.search).get("s"); // ?s=0.4 pins the scene (debug / screenshots)
 const readScroll = () => { if (forced !== null) { target = Math.min(1, Math.max(0, +forced)); return; } const h = document.documentElement.scrollHeight - innerHeight; target = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0; };
 addEventListener("scroll", () => { readScroll(); schedule(); }, { passive: true });
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 74 : 62; camera.updateProjectionMatrix(); dirty = true; schedule(); }
+let baseFov = 62;
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; baseFov = camera.aspect < 0.8 ? 74 : 62; camera.fov = baseFov; camera.updateProjectionMatrix(); dirty = true; schedule(); }
 addEventListener("resize", () => { readScroll(); resize(); });
 
 const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tmp = new THREE.Vector3();
@@ -142,16 +136,16 @@ function draw() {
   // camera: a little behind the flock leader, looking ahead along the guide curve
   G(s - 0.03, tA); tA.y += 2.2; tA.x += Math.sin(s * 25) * 0.8;
   G(s + 0.05, tB);
+  const warp = reduce ? 0 : Math.min(1, Math.abs(target - cur) * 55);
+  camera.fov = baseFov + 24 * warp; camera.updateProjectionMatrix();
   camera.position.copy(tA); camera.up.set(Math.sin(s * 9) * 0.12, 1, 0).normalize(); camera.lookAt(tB);
   uniforms.uMix.value = 0.5 - 0.5 * Math.cos(s * Math.PI * 2);
   if (frames) {
-    const ft = s * (F - 1), f0 = Math.floor(ft), f1 = Math.min(F - 1, f0 + 1), k = ft - f0, tail = Math.max(0, ft - 4), t0 = Math.floor(tail), t1 = Math.min(F - 1, t0 + 1), tk = tail - t0;
-    for (let i = 0; i < N; i++) for (let c = 0; c < 3; c++) {
-      const a = frames[(f0 * N + i) * 3 + c], b = frames[(f1 * N + i) * 3 + c], head = a + (b - a) * k;
-      const ta = frames[(t0 * N + i) * 3 + c], tb = frames[(t1 * N + i) * 3 + c];
-      headPos[i * 3 + c] = head; segPos[i * 6 + c] = ta + (tb - ta) * tk; segPos[i * 6 + 3 + c] = head;
+    for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) {
+      const ft = Math.max(0, s * (F - 1) - j * 2.4), f0 = Math.floor(ft), f1 = Math.min(F - 1, f0 + 1), k = ft - f0, o = (i * K + j) * 3;
+      for (let c = 0; c < 3; c++) { const x0 = frames[(f0 * N + i) * 3 + c]; trailPos[o + c] = x0 + (frames[(f1 * N + i) * 3 + c] - x0) * k; }
     }
-    segGeo.attributes.position.needsUpdate = true; headGeo.attributes.position.needsUpdate = true;
+    trailGeo.attributes.position.needsUpdate = true;
   }
   renderer.render(scene, camera);
 }
