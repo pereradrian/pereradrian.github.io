@@ -15,7 +15,7 @@ renderer.setClearColor(0x000000, 0);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 400);
 
-const N = small ? 170 : 340, F = 900;
+const N = small ? 230 : 460, F = 900;
 
 // ------------------------------------------------------------ guide curve (shared by flock target and camera)
 const TAU = Math.PI * 2;
@@ -26,13 +26,13 @@ function G(u, out = new THREE.Vector3()) {
 
 // ------------------------------------------------------------ boids, precomputed in a worker
 const targets = new Float32Array(F * 3);
-for (let f = 0; f < F; f++) { const v = G(f / (F - 1) + 0.03); targets.set([v.x, v.y, v.z], f * 3); }
+for (let f = 0; f < F; f++) { const v = G(f / (F - 1) + 0.012); targets.set([v.x, v.y, v.z], f * 3); }
 const WORKER = `
 onmessage = (e) => {
   const { N, F, targets } = e.data, out = new Float32Array(F * N * 3);
   const p = new Float32Array(N * 3), v = new Float32Array(N * 3);
   let s = 12345; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) { p[i * 3 + k] = targets[k] + (rnd() - 0.5) * 14; v[i * 3 + k] = (rnd() - 0.5) * 0.6; } }
+  for (let i = 0; i < N; i++) { for (let k = 0; k < 3; k++) { p[i * 3 + k] = targets[k] + (rnd() - 0.5) * 60; v[i * 3 + k] = (rnd() - 0.5) * 0.6; } }
   const ax = new Float32Array(N * 3);
   for (let f = 0; f < F; f++) {
     out.set(p, f * N * 3);
@@ -49,7 +49,7 @@ onmessage = (e) => {
       }
       let ex = sx * 0.06, ey = sy * 0.06, ez = sz * 0.06;
       if (n) { ex += (vx / n - v[i * 3]) * 0.05 + (cx / n) * 0.004; ey += (vy / n - v[i * 3 + 1]) * 0.05 + (cy / n) * 0.004; ez += (vz / n - v[i * 3 + 2]) * 0.05 + (cz / n) * 0.004; }
-      let gx = tx - px, gy = ty - py, gz = tz - pz; const gl = Math.hypot(gx, gy, gz) || 1, gk = Math.min(gl, 40) / gl * 0.006;
+      let gx = tx - px, gy = ty - py, gz = tz - pz; const gl = Math.hypot(gx, gy, gz) || 1, gk = Math.min(gl, 40) / gl * 0.0035;
       ex += gx * gk; ey += gy * gk; ez += gz * gk;
       ax[i * 3] = ex; ax[i * 3 + 1] = ey; ax[i * 3 + 2] = ez;
     }
@@ -83,7 +83,7 @@ const COMMON_FS = `uniform vec3 uA; uniform vec3 uB; uniform float uMix; uniform
 const flock = new THREE.Points(trailGeo, mat(
   `attribute float k; attribute float h; uniform float uPR; varying float vA; varying float vH;
    void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv;
-     gl_PointSize = clamp(70. * mix(1., .3, k) * uPR / -mv.z, 1.5, 11.); vA = mix(.8, 0., k); }`,
+     gl_PointSize = clamp(70. * mix(1., .3, k) * uPR / -mv.z, 1.5, 8.); vA = mix(.6, 0., k); }`,
   `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .02, d)); }`));
 flock.frustumCulled = false; scene.add(flock);
 
@@ -96,7 +96,7 @@ for (let i = 0; i < DUST; i++) {
 const dustGeo = new THREE.BufferGeometry();
 dustGeo.setAttribute("position", new THREE.BufferAttribute(dust, 3)); dustGeo.setAttribute("h", new THREE.BufferAttribute(dh, 1));
 const dustPts = new THREE.Points(dustGeo, mat(
-  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(40. * uPR / -mv.z, 1.5, 6.); vA = smoothstep(160., 10., -mv.z) * 0.55; }`,
+  `attribute float h; uniform float uPR; varying float vA; varying float vH; void main(){ vH = h; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(40. * uPR / -mv.z, 1.5, 6.); vA = smoothstep(160., 10., -mv.z) * 0.35; }`,
   `${COMMON_FS} void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(tint(), vA * smoothstep(.5, .0, d)); }`));
 dustPts.frustumCulled = false; scene.add(dustPts);
 
@@ -104,7 +104,7 @@ dustPts.frustumCulled = false; scene.add(dustPts);
 const RINGS = 16, ringGroup = new THREE.Group(); scene.add(ringGroup);
 const ringPts = []; for (let i = 0; i < 96; i++) { const a = (i / 96) * TAU; ringPts.push(new THREE.Vector3(Math.cos(a), Math.sin(a), 0)); }
 const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
-const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(140., 15., -mv.z) * 0.5; }`,
+const ringMat = mat(`varying float vA; varying float vH; void main(){ vH = 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; vA = smoothstep(140., 15., -mv.z) * 0.22; }`,
   `${COMMON_FS} void main(){ gl_FragColor = vec4(tint(), vA); }`);
 for (let i = 0; i < RINGS; i++) {
   const u = (i + 0.5) / RINGS, c = G(u), t = G(u + 0.01).sub(G(u - 0.01)).normalize();
@@ -118,7 +118,7 @@ function applyTheme() {
   uniforms.uLight.value = light ? 1 : 0;
   uniforms.uA.value.set(light ? "#1d6fd6" : "#7cc4ff"); uniforms.uB.value.set(light ? "#c2570c" : "#ff9f5c");
   for (const m of [flock.material, dustPts.material, ringMat]) m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-  canvas.style.opacity = light ? "0.55" : "0.6"; dirty = true;
+  canvas.style.opacity = light ? "0.34" : "0.38"; dirty = true;
 }
 
 // ------------------------------------------------------------ scroll -> state
@@ -134,7 +134,7 @@ const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tmp = new THREE.Vector
 function draw() {
   const s = cur;
   // camera: a little behind the flock leader, looking ahead along the guide curve
-  G(s - 0.03, tA); tA.y += 2.2; tA.x += Math.sin(s * 25) * 0.4;
+  G(s - 0.004, tA); tA.y += 0.6; tA.x += Math.sin(s * 25) * 0.4;
   G(s + 0.05, tB);
   const warp = reduce ? 0 : Math.min(1, Math.abs(target - cur) * 28);
   camera.fov = baseFov + 5 * warp; camera.updateProjectionMatrix();

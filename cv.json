@@ -534,6 +534,10 @@
       "gallery": false,
       "links": [
         {
+          "label": "Homepage",
+          "url": "https://pictofy-web.oddkernel.com/"
+        },
+        {
           "label": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.pictofy"
         }
