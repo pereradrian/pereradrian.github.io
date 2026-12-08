@@ -308,8 +308,8 @@
       "category": "ML",
       "url": "/vae/",
       "accent": "#ff8a5c",
-      "tagline": "A variational autoencoder you can walk through",
-      "description": "A VAE with a 2-D latent space, trained on MNIST and running entirely in your browser with TF.js. Explore the learned manifold, interpolate between digits, or retrain it from scratch while the data streams in.",
+      "tagline": "Handwritten digits squeezed into two numbers",
+      "description": "I wanted to see what a network keeps when it only gets two numbers per image. Click around the map, or train it again and watch it sort itself out.",
       "tags": [
         "TF.js",
         "VAE",
@@ -324,8 +324,8 @@
       "category": "Simulation",
       "url": "/celular_automata/",
       "accent": "#b38cff",
-      "tagline": "Continuous cellular automata",
-      "description": "Lenia generalises Conway's Game of Life to continuous space, time and states, producing lifelike self-organising creatures.",
+      "tagline": "Game of Life, without the squares",
+      "description": "Make space, time and states continuous and the Game of Life starts producing things that look alive. I still find that strange.",
       "tags": [
         "Cellular automata",
         "Canvas"
@@ -339,8 +339,8 @@
       "category": "Simulation",
       "url": "/reaction-diffusion/",
       "accent": "#4fe0b6",
-      "tagline": "Gray–Scott patterns on the GPU",
-      "description": "Two virtual chemicals reacting and diffusing produce coral, spots, worms and mitosis. Paint on the dish and tune the feed/kill rates.",
+      "tagline": "Two chemicals and a lot of patterns",
+      "description": "Two substances that react and spread, and out come stripes, spots and cells that divide. You can paint on it.",
       "tags": [
         "WebGL2",
         "PDE"
@@ -354,8 +354,8 @@
       "category": "Math",
       "url": "/mandelbulb/",
       "accent": "#ffb347",
-      "tagline": "Ray-marched 3-D fractals",
-      "description": "Real-time ray-marched 3-D fractals — Mandelbulb, Mandelbox, Menger sponge and Sierpinski tetrahedron — with an orbit camera and adaptive resolution. A WebGL port of my Mandelbruh experiments.",
+      "tagline": "Walking around 3-D fractals",
+      "description": "I played with these in Python first. This is the browser version: a few folding rules and endless detail.",
       "tags": [
         "GLSL",
         "Fractals"
@@ -369,8 +369,8 @@
       "category": "Math",
       "url": "/attractors/",
       "accent": "#7c9cff",
-      "tagline": "Chaos you can orbit",
-      "description": "Thousands of particles flowing on the Lorenz, Rössler, Thomas, Aizawa and Halvorsen attractors. Watch a cloud of nearby points get stretched and folded by chaos.",
+      "tagline": "Chaos that still has a shape",
+      "description": "Nearby points drift far apart, yet they all end up drawing the same figure. That contradiction is why I like it.",
       "tags": [
         "Chaos",
         "Dynamical systems",
@@ -385,8 +385,8 @@
       "category": "Physics",
       "url": "/pendulum/",
       "accent": "#ff9f5c",
-      "tagline": "Two rods, infinite surprises",
-      "description": "A chaotic double pendulum with an optional twin started 10⁻⁶ rad away. Drag the bobs, change masses, lengths, gravity and damping.",
+      "tagline": "Two sticks are enough for chaos",
+      "description": "A very simple machine that refuses to be predicted. The map shows which starting angles stay calm and which ones go wild.",
       "tags": [
         "Chaos",
         "Mechanics",
@@ -401,8 +401,8 @@
       "category": "Physics",
       "url": "/laminar/",
       "accent": "#4fc3f7",
-      "tagline": "From creeping flow to vortex streets",
-      "description": "A lattice-Boltzmann fluid solver. Sweep the Reynolds number, switch between walls and open flow, and paint your own obstacles.",
+      "tagline": "Water going around things",
+      "description": "A small fluid simulation. Slow flow is boring and tidy; push it a bit and it starts leaving vortices behind. Draw your own obstacles.",
       "tags": [
         "Fluids",
         "Lattice Boltzmann",
@@ -417,8 +417,8 @@
       "category": "Physics",
       "url": "/waves/",
       "accent": "#5eead4",
-      "tagline": "PDEs with any boundary you like",
-      "description": "Wave, elastic-beam, Klein–Gordon, sine-Gordon and heat equations on a ring or a string — with or without damping, with different initial shapes and boundary conditions.",
+      "tagline": "Poking a ring to see what it does",
+      "description": "The same ring obeying different equations: waves, a stiff beam, heat. Pluck it, damp it, change what happens at the ends.",
       "tags": [
         "PDE",
         "Elasticity",
@@ -433,8 +433,8 @@
       "category": "Math",
       "url": "/penrose_tiling/",
       "accent": "#7fd1c7",
-      "tagline": "Aperiodic tiling simulation",
-      "description": "An interactive field of Penrose rhombs — order without periodicity.",
+      "tagline": "A floor that never repeats",
+      "description": "Two shapes that cover the plane forever without ever repeating.",
       "tags": [
         "Tilings",
         "Canvas"
@@ -448,8 +448,8 @@
       "category": "ML",
       "url": "/mlp_interpolator/",
       "accent": "#ff5ca8",
-      "tagline": "Watch a neural network learn",
-      "description": "Click to place training points and watch a multi-layer perceptron fit them, neuron by neuron.",
+      "tagline": "A tiny network learning a curve",
+      "description": "Put some points down and watch the weights move until the curve goes through them.",
       "tags": [
         "Neural networks",
         "React"
@@ -463,8 +463,8 @@
       "category": "Math",
       "url": "/collatz/",
       "accent": "#ff6b6b",
-      "tagline": "3n + 1 grown as a tree",
-      "description": "Thousands of Collatz trajectories drawn backwards from 1, bending one way on even steps and the other on odd ones, grow into an organic coral.",
+      "tagline": "3n + 1, drawn as a plant",
+      "description": "Nobody can prove where these numbers go. Drawn backwards from 1 they grow into something organic.",
       "tags": [
         "Number theory",
         "Canvas"
@@ -478,8 +478,8 @@
       "category": "Math",
       "url": "/primes/",
       "accent": "#5cc8ff",
-      "tagline": "Ulam, Sacks and polar prime patterns",
-      "description": "The primes plotted on Ulam and Sacks spirals and in polar coordinates, where hidden arithmetic progressions appear as galaxies of arms.",
+      "tagline": "Looking for order in the primes",
+      "description": "Put the primes on a spiral and lines and arms appear. I like zooming out until the pattern changes.",
       "tags": [
         "Number theory",
         "Canvas"
@@ -493,8 +493,8 @@
       "category": "Simulation",
       "url": "/roots/",
       "accent": "#d4a373",
-      "tagline": "Stochastic root growth",
-      "description": "A branching root system grows through soil with gravitropism, noise and lateral branching — originally built for the background of a live performance.",
+      "tagline": "Growing roots",
+      "description": "I made this to project behind a live performance: random growth with a bit of gravity.",
       "tags": [
         "L-systems",
         "Canvas"
@@ -508,8 +508,8 @@
       "category": "Math",
       "url": "/knights-tour/",
       "accent": "#c3e88d",
-      "tagline": "Warnsdorff's heuristic, animated",
-      "description": "A knight visits every square of the board exactly once. Pick a board size and a starting square and watch Warnsdorff's rule find a tour.",
+      "tagline": "A knight that visits every square",
+      "description": "An old puzzle and a very old trick that solves it almost every time.",
       "tags": [
         "Graphs",
         "Canvas"
