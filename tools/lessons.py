@@ -180,6 +180,12 @@ LESSONS = {
             W("Dispersion relation"), W("Boundary value problem"), W("Courant–Friedrichs–Lewy condition"), W("Symplectic integrator"),
         ],
     ),
+    "smoothlife": dict(
+        refs=[
+            W("Conway's Game of Life"), W("Cellular automaton"), W("Lenia"),
+            P("Rafler (2011), Generalization of Conway's Game of Life to a continuous domain - SmoothLife", "https://arxiv.org/abs/1111.1567"),
+        ],
+    ),
     "knights-tour": dict(
         teach="""
 <h3>What to notice</h3>

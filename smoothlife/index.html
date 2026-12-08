@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Continuous Game of Life — Lab · Adrián Muñoz Perera</title>
+  <meta name="description" content="SmoothLife: Conway's Game of Life with continuous cells and round neighbourhoods, running on the GPU.">
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="/assets/kit/kit.css">
+  <script src="/assets/kit/kit.js" data-title="Continuous Game of Life" data-slug="smoothlife" data-accent="#a3e635" data-accent-light="#4d7c0f"></script>
+</head>
+<body class="kit kit-stage">
+  <canvas id="c" class="kit-canvas"></canvas>
+  <div class="kit-dock">
+    <div class="kit-chips" id="presets"></div>
+    <span class="kit-sep"></span>
+    <button class="kit-btn is-icon" id="play" title="Pause (space)"></button>
+    <button class="kit-btn is-icon" id="reset" title="Reseed (R)"></button>
+    <button class="kit-btn is-icon" id="clear" title="Clear"></button>
+    <input class="kit-range" id="speed" type="range" min="4" max="60" value="24" style="width:100px" aria-label="Steps per second">
+    <button class="kit-btn is-icon" id="shot" title="Save image"></button>
+  </div>
+
+  <template id="kit-info">
+    <p class="kit-eyebrow">Simulation · WebGL2</p>
+    <h2>Continuous Game of Life</h2>
+    <p>Conway's Game of Life counts the eight neighbours of a square cell. <b>SmoothLife</b> (Stephan Rafler, 2011) makes everything continuous: a cell is a value between 0 and 1, “itself” is a small disk and its neighbourhood is the ring around it, and birth and survival are smooth thresholds instead of exact counts.</p>
+    <div class="kit-math">m = average over the inner disk   (am I alive?)
+n = average over the outer ring   (how crowded is it?)
+birth if n ∈ [b₁, b₂] and m ≈ 0
+survive if n ∈ [d₁, d₂] and m ≈ 1</div>
+    <h3>Play</h3>
+    <ul>
+      <li>Drag to paint life, right-click (or Shift) to erase.</li>
+      <li><b>Creatures</b> updates in whole steps, like Conway's: blobs move, split and die. The other presets change gradually in time and settle into labyrinths, cells or worms.</li>
+    </ul>
+    <p>Lenia, also in the Lab, is a close relative that goes one step further.</p>
+  <!-- refs:start -->
+
+<h3>References &amp; further reading</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener">Conway's Game of Life</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Cellular_automaton" target="_blank" rel="noopener">Cellular automaton</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://en.wikipedia.org/wiki/Lenia" target="_blank" rel="noopener">Lenia</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Wikipedia</span></li><li><a href="https://arxiv.org/abs/1111.1567" target="_blank" rel="noopener">Rafler (2011), Generalization of Conway's Game of Life to a continuous domain - SmoothLife</a> <span class="kit-mono" style="color:var(--k-muted);font-size:11px">Paper</span></li></ul>
+<!-- refs:end -->
+  </template>
+  <script type="module" src="smoothlife.js"></script>
+</body>
+</html>

@@ -31,7 +31,7 @@
       "org": "Quant AI Lab",
       "orgUrl": "https://www.quant.global/",
       "place": "Madrid",
-      "summary": "Leader in ALM software implementation projects for clients, overseeing the design, execution and ongoing maintenance of ETL processes and providing expert guidance throughout implementations. I contribute to the full development lifecycle of the tool, from requirements gathering and design to production deployment — large-scale financial data under real-time constraints, with Java, SQL, Python and VBS.",
+      "summary": "Leader in ALM software implementation projects for clients, overseeing the design, execution and ongoing maintenance of ETL processes and providing expert guidance throughout implementations. I contribute to the full development lifecycle of the tool, from requirements gathering and design to production deployment — large-scale financial data under real-time constraints. I'm not tied to any stack: I work with whatever language or framework the problem needs.",
       "bullets": [
         "Lead multiple custom Asset-Liability Management (ALM) solution implementations",
         "Design and develop full-stack financial risk management software",
@@ -58,7 +58,7 @@
       "org": "Quantitative Risk Research S.L.",
       "orgUrl": "https://www.quant.global/",
       "place": "Madrid",
-      "summary": "Full-stack development, ETL processes and custom client implementations of QALM, a real-time critical tool for data-intensive asset-liability management computations. Maintenance of deployments and consulting; programming with large-scale data under real-time constraints, primarily in Java, SQL, Python and VBS.",
+      "summary": "Full-stack development, ETL processes and custom client implementations of QALM, a real-time critical tool for data-intensive asset-liability management computations. Maintenance of deployments and consulting; programming with large-scale data under real-time constraints, adapting to whichever languages and frameworks each client needed.",
       "bullets": [
         "Analysis, processing and modelling of financial data for interest-rate and liquidity risk evaluation",
         "Regulatory report generation"
@@ -205,6 +205,15 @@
         ]
       },
       {
+        "name": "AI",
+        "items": [
+          "LLM integration on cloud platforms",
+          "Model Context Protocol (MCP)",
+          "AI-assisted software development",
+          "Generative models"
+        ]
+      },
+      {
         "name": "Engineering",
         "items": [
           "Full-stack development",
@@ -230,14 +239,8 @@
       "LaTeX",
       "VBS"
     ],
-    "soft": [
-      "Leadership",
-      "Teamwork",
-      "Communication",
-      "Time management",
-      "Critical thinking",
-      "Problem solving"
-    ]
+    "soft": [],
+    "toolsNote": "Framework-agnostic: I pick up what the problem needs. Some I have worked with:"
   },
   "courses": [
     {
@@ -316,6 +319,21 @@
         "WebGL"
       ],
       "featured": true,
+      "cv": false
+    },
+    {
+      "slug": "smoothlife",
+      "title": "Continuous Game of Life",
+      "category": "Simulation",
+      "url": "/smoothlife/",
+      "accent": "#a3e635",
+      "tagline": "Conway's rules, with nothing discrete",
+      "description": "Round neighbourhoods and cells that can be half alive. Paint on it and see what survives.",
+      "tags": [
+        "SmoothLife",
+        "WebGL2"
+      ],
+      "featured": false,
       "cv": false
     },
     {

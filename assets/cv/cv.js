@@ -67,8 +67,9 @@ const R = {
 
   skills: (cv) => `
     <div class="skill-areas reveal">${cv.skills.areas.map((a) => `<div><h3>${esc(a.name)}</h3><ul>${a.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+    ${cv.skills.toolsNote ? `<p class="tools-note reveal">${esc(cv.skills.toolsNote)}</p>` : ""}
     <div class="tags reveal">${cv.skills.tools.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-    <p class="soft reveal">Also: ${cv.skills.soft.map(esc).join(" · ")}</p>`,
+    ${cv.skills.soft?.length ? `<p class="soft reveal">Also: ${cv.skills.soft.map(esc).join(" · ")}</p>` : ""}`,
 
   certifications: (cv) => `<div class="compact certs">${(cv.certifications || []).map((c) => `
     <article class="item reveal"><div class="item-top"><h3>${esc(c.title)}</h3>${c.note ? `<span class="when">${esc(c.note)}</span>` : ""}</div></article>`).join("")}</div>`,

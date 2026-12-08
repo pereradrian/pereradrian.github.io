@@ -11,7 +11,6 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const cv = await fetch("/cv.json", { cache: "no-cache" }).then((r) => r.json());
 const projects = cv.projects.filter((p) => p.gallery !== false);
-$("count").textContent = projects.length;
 
 // ---------------------------------------------------------------- renderer / scene
 const canvas = $("scene");
@@ -386,7 +385,7 @@ let introGone = false;
 function dismissIntro() {
   if (introGone) return;
   introGone = true;
-  $("intro").classList.add("dim");
+  $("intro")?.classList.add("dim");
   hint.hide();
 }
 setTimeout(() => hint.hide(), 5200);
