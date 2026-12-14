@@ -114,6 +114,24 @@
   ],
   "publications": [
     {
+      "title": "Explicit Intransitive Dice for Tournaments with Any Number of Players",
+      "venue": "Preprint · Madrid",
+      "date": "Dec 2026",
+      "url": "assets/papers/intransitive_dice_any_number_of_players.pdf",
+      "image": "assets/images/publications/paley_7.png",
+      "abstract": "Extends the explicit construction of generalized intransitive dice from two players to any number of players: whichever dice the other players choose, there is always a die left that beats each of them. The dice stack copies of the original construction, one for every quadratic residue modulo a prime, and the proof uses Dirichlet's class number formula and Weil's bound for character sums. For three and four players the construction uses 7 and 19 dice, the smallest numbers possible.",
+      "links": [
+        {
+          "label": "PDF",
+          "url": "assets/papers/intransitive_dice_any_number_of_players.pdf"
+        },
+        {
+          "label": "Supplementary files",
+          "url": "doc/intransitive_dice_any_number_of_players_supplementary.zip"
+        }
+      ]
+    },
+    {
       "title": "Explicit Constructions of Generalized Intransitive Dice",
       "venue": "Preprint · Madrid",
       "date": "Dec 2024",
