@@ -114,12 +114,12 @@
   ],
   "publications": [
     {
-      "title": "Explicit Intransitive Dice for Tournaments with Any Number of Players",
+      "title": "Intransitive Dice for Circulant Tournaments and Games with Any Number of Players",
       "venue": "Preprint · Madrid",
       "date": "Dec 2026",
       "url": "assets/papers/intransitive_dice_any_number_of_players.pdf",
       "image": "assets/images/publications/paley_7.png",
-      "abstract": "Extends the explicit construction of generalized intransitive dice from two players to any number of players: whichever dice the other players choose, there is always a die left that beats each of them. The dice stack copies of the original construction, one for every quadratic residue modulo a prime, and the proof uses Dirichlet's class number formula and Weil's bound for character sums. For three and four players the construction uses 7 and 19 dice, the smallest numbers possible.",
+      "abstract": "Generalises the explicit construction of intransitive dice to multiplier dice, in which each block of faces is twisted by a map x ↦ cx modulo a prime p, and proves that every circulant tournament on p vertices is realised by multiplier dice with all winning probabilities equal, using the nonvanishing of Dirichlet L-functions. For the Paley tournament this gives Bozóki's dice in a single formula, with the exact winning probability 1/2 + 2h(−p)/(p(p−1)²) from the class number formula. Together with a theorem of Graham and Spencer, it yields explicit integer dice for games with any number of players: whichever dice the others choose, a die is left that beats each of them.",
       "links": [
         {
           "label": "PDF",
