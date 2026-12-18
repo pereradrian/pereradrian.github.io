@@ -241,24 +241,7 @@
         ]
       }
     ],
-    "tools": [
-      "Python",
-      "Java",
-      "SQL",
-      "JavaScript",
-      "React",
-      "C",
-      "Spark",
-      "Docker",
-      "Git",
-      "Gradle",
-      "Maven",
-      "Jenkins",
-      "LaTeX",
-      "VBS"
-    ],
-    "soft": [],
-    "toolsNote": "Framework-agnostic: I pick up what the problem needs. Some I have worked with:"
+    "soft": []
   },
   "courses": [
     {
