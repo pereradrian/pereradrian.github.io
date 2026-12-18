@@ -3,7 +3,7 @@
   "headline": "End-to-End ALM Solutions Lead · Quant Developer · Full-Stack Engineer",
   "subheadline": "PhD candidate in Computer Science · Universidad Autónoma de Madrid",
   "location": "Madrid, Spain",
-  "summary": "Financial Risk Management and ALM specialist with experience in full-stack development, ETL processes and large-scale data solutions. PhD candidate in Computer Science at UAM (functional data analysis, stochastic models, machine learning). Outside work I build interactive simulations and generative art — see the Lab.",
+  "summary": "Financial Risk Management and ALM specialist with experience in full-stack development, ETL processes and large-scale data solutions. PhD candidate in Computer Science at UAM (functional data analysis, stochastic models, machine learning).",
   "photo": "assets/images/headshot.jpg",
   "avatar": "assets/images/profile.jpeg",
   "links": [
@@ -662,8 +662,7 @@
       "title": "Model Context Protocol: Advanced Topics"
     },
     {
-      "title": "AI Fluency Framework & Foundations",
-      "note": "Certificate of Completion"
+      "title": "AI Fluency Framework & Foundations"
     },
     {
       "title": "Claude on Google Cloud"

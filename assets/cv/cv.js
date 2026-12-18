@@ -62,8 +62,7 @@ const R = {
         <span class="url">${esc(pretty(p.url))}</span>
       </a>
       ${extra.length ? `<div class="proj-links no-print">${extra.map((l) => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)} ↗</a>`).join("")}</div>${extra.filter((l) => /^https?:/.test(l.url)).map((l) => `<span class="url print-only">${esc(l.label)}: ${esc(pretty(l.url))}</span>`).join("")}` : ""}
-    </div>`; }).join("")}</div>
-    <p class="print-only print-more">Interactive experiments: pereradrian.github.io/gallery</p>`,
+    </div>`; }).join("")}</div>`,
 
   skills: (cv) => `
     <div class="skill-areas reveal">${cv.skills.areas.map((a) => `<div><h3>${esc(a.name)}</h3><ul>${a.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -90,20 +89,10 @@ const R = {
   languages: (cv) => cv.languages.map((l) => `<div class="lang reveal">${esc(l.name)}<span>${esc(l.level)}</span></div>`).join(""),
 };
 
-function labCards(cv) {
-  return cv.projects.filter((p) => p.featured).slice(0, 4).map((p) => `
-    <a class="lab-card" href="${esc(p.url)}" style="--card-accent:${esc(p.accent)}">
-      <div class="lab-card-fallback"></div>
-      <img src="/assets/thumbs/${esc(p.slug)}.jpg" alt="" loading="lazy" onerror="this.remove()">
-      <div class="lab-card-label"><b>${esc(p.title)}</b><span>${esc(p.tagline)}</span></div>
-    </a>`).join("");
-}
-
 async function main() {
   const cv = await fetch("/cv.json", { cache: "no-cache" }).then((r) => r.json());
   document.getElementById("hero").innerHTML = hero(cv);
   for (const node of document.querySelectorAll("[data-render]")) node.innerHTML = R[node.dataset.render](cv);
-  document.getElementById("lab-cards").innerHTML = labCards(cv);
   document.getElementById("year").textContent = new Date().getFullYear();
 
   const img = document.querySelector(".hero-photo img");
